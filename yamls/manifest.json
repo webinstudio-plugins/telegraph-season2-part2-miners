@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-17T00:30:54.570Z",
+  "generated_at_utc": "2026-12-17T06:43:50.000Z",
   "count": 14,
   "miners": [
     {
@@ -26,7 +26,7 @@
       "slug": "webin-evm-gas",
       "worker_url": "https://webin-evm-gas.thenthenthen.workers.dev",
       "raw_yaml_url": "https://raw.githubusercontent.com/webinstudio-plugins/telegraph-season2-part2-miners/main/yamls/webin-evm-gas.yaml",
-      "yaml_sha256": "0x0229e94dc8a508cf1757a0ac530c943e7d47a2b2d67b591d7ff9b4992f4999e4",
+      "yaml_sha256": "0x7aedbf6f96e91ecdbb7128644981960331b9f61d916e693408b93e42952a69b2",
       "intents": [
         "GAS_PRICE_GENERAL"
       ]
@@ -44,7 +44,7 @@
       "slug": "webin-onchain-verify",
       "worker_url": "https://webin-onchain-verify.thenthenthen.workers.dev",
       "raw_yaml_url": "https://raw.githubusercontent.com/webinstudio-plugins/telegraph-season2-part2-miners/main/yamls/webin-onchain-verify.yaml",
-      "yaml_sha256": "0x9e149483ebe91e01ee5cbf90b8bb13b3a5bddab633a5f2aecff6a56ad1e9fc96",
+      "yaml_sha256": "0x5bf8b2aca10c85928eb69bed93eee0ef11b594bb6f9d69310f551aa6731ab771",
       "intents": [
         "WALLET_BALANCE_CHECK_GENERAL",
         "ONCHAIN_METRIC_VERIFY_GENERAL",
@@ -64,7 +64,7 @@
       "slug": "webin-vuln-cve",
       "worker_url": "https://webin-vuln-cve.thenthenthen.workers.dev",
       "raw_yaml_url": "https://raw.githubusercontent.com/webinstudio-plugins/telegraph-season2-part2-miners/main/yamls/webin-vuln-cve.yaml",
-      "yaml_sha256": "0x8278ae5212d3f6f053ab778990308e0521732fc3ba72da469a5cc31810037deb",
+      "yaml_sha256": "0x9ccc737e12c59c60f18e608801157cbc98494867ecbb6ad7b6e43177babf8c36",
       "intents": [
         "CVE_LOOKUP_CVSS",
         "VULNERABILITY_TRIAGE_GENERAL"
@@ -74,7 +74,7 @@
       "slug": "webin-corp-lei-sec",
       "worker_url": "https://webin-corp-lei-sec.thenthenthen.workers.dev",
       "raw_yaml_url": "https://raw.githubusercontent.com/webinstudio-plugins/telegraph-season2-part2-miners/main/yamls/webin-corp-lei-sec.yaml",
-      "yaml_sha256": "0x38f9fc4a6cf0e85ac82d261085b2c8c46c7eb757c9d3b46c81a2f1a5ca9b6219",
+      "yaml_sha256": "0xb565b573b63a920220ecf0c34f8a30f73eea45ed60ea9217f4d7f899aaad1986",
       "intents": [
         "CORPORATE_REGISTRY_LOOKUP_GENERAL",
         "REGULATORY_FILING_MONITOR_GENERAL"
@@ -94,7 +94,7 @@
       "slug": "webin-ip-rdap",
       "worker_url": "https://webin-ip-rdap.thenthenthen.workers.dev",
       "raw_yaml_url": "https://raw.githubusercontent.com/webinstudio-plugins/telegraph-season2-part2-miners/main/yamls/webin-ip-rdap.yaml",
-      "yaml_sha256": "0xbad12949b88a934bee7e70aac1ae5c3bcdc68132f7cb02d297575a71229d9a58",
+      "yaml_sha256": "0x5baf1e10f6f034b28adfbad6c6abb8fe689a955b9da50b7013c52f2087ddcc9c",
       "intents": [
         "IP_GEOLOCATION_GENERAL"
       ]
@@ -103,7 +103,7 @@
       "slug": "webin-clinical-fda",
       "worker_url": "https://webin-clinical-fda.thenthenthen.workers.dev",
       "raw_yaml_url": "https://raw.githubusercontent.com/webinstudio-plugins/telegraph-season2-part2-miners/main/yamls/webin-clinical-fda.yaml",
-      "yaml_sha256": "0x109be32a31b57c4dfd1e1961e94865d11b8e162cff8fff41b08fc420e45c9d76",
+      "yaml_sha256": "0x86903008769574750759f46e959dfa8f051de14e545def3fc7a2ed908755e3a2",
       "intents": [
         "RESEARCH_QUERY_GENERAL",
         "FACT_CHECK_GENERAL"
@@ -113,7 +113,7 @@
       "slug": "webin-openalex-arxiv",
       "worker_url": "https://webin-openalex-arxiv.thenthenthen.workers.dev",
       "raw_yaml_url": "https://raw.githubusercontent.com/webinstudio-plugins/telegraph-season2-part2-miners/main/yamls/webin-openalex-arxiv.yaml",
-      "yaml_sha256": "0x315d37d6c8885f0a80dcb1667be26cdc19dcfad8eeefbe44cc21c27eb7ba97e9",
+      "yaml_sha256": "0xb36acb9e4de07751104f1422ca81b5e92c7ab6c08a433c16524257ef44f24528",
       "intents": [
         "ACADEMIC_SEARCH_GENERAL",
         "RESEARCH_SYNTHESIS_GENERAL"
@@ -123,7 +123,7 @@
       "slug": "webin-macro-worldbank",
       "worker_url": "https://webin-macro-worldbank.thenthenthen.workers.dev",
       "raw_yaml_url": "https://raw.githubusercontent.com/webinstudio-plugins/telegraph-season2-part2-miners/main/yamls/webin-macro-worldbank.yaml",
-      "yaml_sha256": "0x529500eeeafd7407a45e49f34ee04e6b3953dd214bd1fa47058c6dc4e4f84720",
+      "yaml_sha256": "0x9b0733542fea47d3163ed12d58fdf0841fca3af93c8f323f74e5fc9364125211",
       "intents": [
         "MACRO_ECONOMIC_INDICATOR_GENERAL"
       ]
@@ -132,7 +132,7 @@
       "slug": "webin-pubchem-science",
       "worker_url": "https://webin-pubchem-science.thenthenthen.workers.dev",
       "raw_yaml_url": "https://raw.githubusercontent.com/webinstudio-plugins/telegraph-season2-part2-miners/main/yamls/webin-pubchem-science.yaml",
-      "yaml_sha256": "0x82d9f2efe7a4d0c85934b01bafda3018cd6d96c261c67cdf2386077f945c6839",
+      "yaml_sha256": "0xb827f1887ce66c1a751677fdb643ec05b07104af9c55715e35ecdb83aa4d5725",
       "intents": [
         "ENTITY_EXTRACTION_GENERAL",
         "QUESTION_ANSWERING_GENERAL"

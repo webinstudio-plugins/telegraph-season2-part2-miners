@@ -2,9 +2,9 @@ version: "1"
 kind: miner
 slug: webin-onchain-verify
 protocol: generic
-name: "Webin Multi-Chain RPC Balance, Block Metric & TX Verifier"
+name: "Webin Multi-Chain On-Chain TX Lookup, Wallet Balance & Metric Verifier"
 description: >
-  Live JSON-RPC verification of EVM wallet balances, historical block-pinned balances/nonces, and transaction receipt status/gas across Ethereum, Base, Arbitrum, Polygon, Optimism, and BSC.
+  Live JSON-RPC verification across 12 EVM chains (Ethereum, Base, Arbitrum, Optimism, Polygon, BSC, Avalanche, Gnosis, Linea, Scroll, zkSync, Sepolia) plus Bitcoin: automatic parallel multi-chain transaction lookup with receipt/gas/ERC-20 transfer decoding, wallet native & ERC-20 token balances with ENS resolution, and pinned-block on-chain metrics.
 base_url: https://webin-onchain-verify.thenthenthen.workers.dev
 
 docs:
@@ -13,44 +13,97 @@ docs:
 auth:
   type: none
 
-rate_limit_per_sec: 10
-cache_ttl_sec: 30
-circuit_threshold: 5
-circuit_cooldown_seconds: 30
+rate_limit_per_sec: 15
+cache_ttl_sec: 0
+circuit_threshold: 8
+circuit_cooldown_seconds: 15
 
 endpoints:
-  - path: /verify
-    external_path: /verify
+  - path: /tx-lookup
+    external_path: /tx-lookup
     method: GET
-    description: "Live JSON-RPC verification of EVM wallet balances, historical block-pinned balances/nonces, and transaction receipt status/gas across Ethereum, Base, Arbitrum, Polygon, Optimism, and BSC."
-    intents: [WALLET_BALANCE_CHECK_GENERAL, ONCHAIN_METRIC_VERIFY_GENERAL, ONCHAIN_TX_LOOKUP_GENERAL]
+    description: "Looks up any EVM (0x...) or Bitcoin transaction hash live. Auto-probes all 12 EVM chains in parallel when chain is omitted, returning status, block number, confirmations, timestamp, sender/recipient, value, gas used, effective gas price, total fee, and decoded ERC-20 transfers."
+    intents: [ONCHAIN_TX_LOOKUP_GENERAL]
     params:
       query:
         optional:
-          - name: chain
-            type: string
-            intents: ["*"]
-            description: "Chain name (ethereum, polygon, arbitrum, base, optimism, bsc)."
-          - name: address
-            type: string
-            intents: ["*"]
-            description: "EVM address (0x...) for balance or block-pinned metric checks."
-          - name: block
-            type: string
-            intents: ["*"]
-            description: "Optional historical block number for block-pinned verification."
-          - name: tx_hash
-            type: string
-            intents: ["*"]
-            description: "Optional 32-byte transaction hash (0x...) for receipt lookup."
           - name: query
             type: string
             intents: ["*"]
-            description: "Full natural-language on-chain verification question."
+            description: "The full natural-language transaction lookup question verbatim."
+          - name: hash
+            type: string
+            intents: ["*"]
+            description: "Transaction hash (0x + 64 hex for EVM or 64-hex Bitcoin txid)."
+          - name: tx_hash
+            type: string
+            intents: ["*"]
+            description: "Alias of hash: transaction hash."
+          - name: chain
+            type: string
+            intents: ["*"]
+            description: "Optional chain name (ethereum, base, arbitrum, optimism, polygon, bsc, avalanche, gnosis, linea, scroll, zksync, sepolia, bitcoin). Omit to auto-detect across all chains."
+  - path: /wallet-balance
+    external_path: /wallet-balance
+    method: GET
+    description: "Checks live or block-pinned native coin and ERC-20 token balances (USDC, USDT, WETH, DAI, WBTC, etc.) for any EVM address, .eth ENS name, or Bitcoin address across 12 EVM chains + Bitcoin."
+    intents: [WALLET_BALANCE_CHECK_GENERAL]
+    params:
+      query:
+        optional:
+          - name: query
+            type: string
+            intents: ["*"]
+            description: "The full natural-language balance question verbatim (e.g. 'What is the balance of vitalik.eth on ethereum?')."
+          - name: address
+            type: string
+            intents: ["*"]
+            description: "EVM address (0x...), ENS name (e.g. vitalik.eth), or Bitcoin address."
+          - name: chain
+            type: string
+            intents: ["*"]
+            description: "Blockchain network name (ethereum, base, arbitrum, optimism, polygon, bsc, avalanche, bitcoin)."
+          - name: token
+            type: string
+            intents: ["*"]
+            description: "Optional ERC-20 token symbol (USDC, USDT, WETH, DAI, etc.) or contract address."
+          - name: block
+            type: string
+            intents: ["*"]
+            description: "Optional historical block number."
+  - path: /metric
+    external_path: /metric
+    method: GET
+    description: "Verifies on-chain metrics at latest or pinned block heights: block headers/gas/tx count, wallet balances, ERC-20 totalSupply(), contract storage slots, and transaction receipts."
+    intents: [ONCHAIN_METRIC_VERIFY_GENERAL]
+    params:
+      query:
+        optional:
+          - name: query
+            type: string
+            intents: ["*"]
+            description: "The full natural-language on-chain verification question verbatim."
+          - name: chain
+            type: string
+            intents: ["*"]
+            description: "Blockchain network name."
+          - name: address
+            type: string
+            intents: ["*"]
+            description: "Optional EVM address or contract address."
+          - name: block
+            type: string
+            intents: ["*"]
+            description: "Optional block number."
+          - name: tx_hash
+            type: string
+            intents: ["*"]
+            description: "Optional transaction hash."
 
 semantics:
   signal_mapping:
     label_field: answer
+    confidence_field: confidence
   supported_intents:
     - WALLET_BALANCE_CHECK_GENERAL
     - ONCHAIN_METRIC_VERIFY_GENERAL

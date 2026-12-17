@@ -2,9 +2,9 @@ version: "1"
 kind: miner
 slug: webin-openalex-arxiv
 protocol: generic
-name: "Webin Tri-Source OpenAlex + Crossref DOI + arXiv Literature Oracle"
+name: "Webin Relevance-Ranked OpenAlex + Europe PMC + arXiv + Crossref Literature & Synthesis Oracle"
 description: >
-  Aggregates peer-reviewed scholarly publications from OpenAlex (with retraction flags and OA links), Crossref DOI registry, and arXiv STEM preprints.
+  Searches relevance-ranked peer-reviewed scholarly literature across OpenAlex (with full inverted-index abstract reconstruction), Europe PMC, arXiv, and Crossref DOI, and synthesizes empirical findings across multiple real studies with inline citations and verified DOIs.
 base_url: https://webin-openalex-arxiv.thenthenthen.workers.dev
 
 docs:
@@ -13,33 +13,61 @@ docs:
 auth:
   type: none
 
-rate_limit_per_sec: 10
+rate_limit_per_sec: 15
 cache_ttl_sec: 30
-circuit_threshold: 5
-circuit_cooldown_seconds: 30
+circuit_threshold: 8
+circuit_cooldown_seconds: 15
 
 endpoints:
   - path: /papers
     external_path: /papers
     method: GET
-    description: "Aggregates peer-reviewed scholarly publications from OpenAlex (with retraction flags and OA links), Crossref DOI registry, and arXiv STEM preprints."
-    intents: [ACADEMIC_SEARCH_GENERAL, RESEARCH_SYNTHESIS_GENERAL]
+    description: "Relevance-ranked academic literature search across OpenAlex, Europe PMC, arXiv, and Crossref. Returns real peer-reviewed titles, authors, publication years, venues, citation counts, DOIs, and abstract key points."
+    intents: [ACADEMIC_SEARCH_GENERAL]
     params:
       query:
-        required:
+        optional:
           - name: query
             type: string
             intents: ["*"]
-            description: "Scientific topic, paper title, or keyword query (e.g. sodium-ion battery cycle life, CRISPR Cas9)."
-        optional:
+            description: "The full academic search question verbatim (e.g. 'Find peer-reviewed papers on CRISPR gene editing published in the last two years.')."
+          - name: search
+            type: string
+            intents: ["*"]
+            description: "Topic or keyword search string."
+          - name: question
+            type: string
+            intents: ["*"]
+            description: "Alias of query."
           - name: year_from
             type: number
             intents: ["*"]
-            description: "Optional minimum publication year filter (e.g. 2023)."
+            description: "Optional minimum publication year filter (e.g. 2024)."
+  - path: /synthesis
+    external_path: /synthesis
+    method: GET
+    description: "Multi-source scholarly research synthesis reconstructing abstracts across OpenAlex, Europe PMC, arXiv, and Crossref to synthesize key empirical findings with inline citations and DOIs."
+    intents: [RESEARCH_SYNTHESIS_GENERAL]
+    params:
+      query:
+        optional:
+          - name: query
+            type: string
+            intents: ["*"]
+            description: "The full research synthesis question verbatim (e.g. 'Summarize what the latest studies say about coffee and longevity across multiple sources.')."
+          - name: question
+            type: string
+            intents: ["*"]
+            description: "Alias of query: research synthesis question verbatim."
+          - name: topic
+            type: string
+            intents: ["*"]
+            description: "Research topic to synthesize."
 
 semantics:
   signal_mapping:
     label_field: answer
+    confidence_field: confidence
   supported_intents:
     - ACADEMIC_SEARCH_GENERAL
     - RESEARCH_SYNTHESIS_GENERAL

@@ -2,9 +2,9 @@ version: "1"
 kind: miner
 slug: webin-vuln-cve
 protocol: generic
-name: "Webin NVD + OSV + CISA KEV Vulnerability Intelligence"
+name: "Webin NVD + CVE.org + CIRCL + CISA KEV + EPSS Vulnerability Intelligence"
 description: >
-  Live CVE lookup and active-exploitation triage combining NIST NVD 2.0 CVSS scores, OSV.dev advisories, and the CISA Known Exploited Vulnerabilities (KEV) catalog.
+  Live CVE CVSS severity lookup and active-exploitation vulnerability triage combining NIST NVD 2.0, CVE.org official CNA/ADP records, CIRCL Vulnerability Lookup, OSV.dev, CISA Known Exploited Vulnerabilities (KEV), and FIRST EPSS exploitation probability scores.
 base_url: https://webin-vuln-cve.thenthenthen.workers.dev
 
 docs:
@@ -13,28 +13,100 @@ docs:
 auth:
   type: none
 
-rate_limit_per_sec: 10
-cache_ttl_sec: 30
-circuit_threshold: 5
-circuit_cooldown_seconds: 30
+rate_limit_per_sec: 15
+cache_ttl_sec: 60
+circuit_threshold: 8
+circuit_cooldown_seconds: 15
 
 endpoints:
   - path: /cve
     external_path: /cve
     method: GET
-    description: "Live CVE lookup and active-exploitation triage combining NIST NVD 2.0 CVSS scores, OSV.dev advisories, and the CISA Known Exploited Vulnerabilities (KEV) catalog."
-    intents: [CVE_LOOKUP_CVSS, VULNERABILITY_TRIAGE_GENERAL]
+    description: "Returns the authoritative CVSS base score (v3.1 primary, v3.0/v4.0/v2.0 fallback), severity, vector, CISA KEV exploitation status, EPSS score, and description for a CVE identifier from NVD 2.0, CVE.org, and CIRCL."
+    intents: [CVE_LOOKUP_CVSS]
     params:
       query:
-        required:
+        optional:
+          - name: query
+            type: string
+            intents: ["*"]
+            description: "The full natural-language question verbatim (e.g. 'What is the CVSS score of CVE-2021-44228?')."
+          - name: cve_id
+            type: string
+            intents: ["*"]
+            description: "CVE identifier such as CVE-2021-44228 or CVE-2024-3094."
           - name: cve
             type: string
             intents: ["*"]
-            description: "One or more CVE identifiers (e.g. CVE-2024-3094) or triage query."
+            description: "Alias of cve_id."
+          - name: question
+            type: string
+            intents: ["*"]
+            description: "Alias of query: full natural-language question verbatim."
+  - path: /triage
+    external_path: /triage
+    method: GET
+    description: "Prioritizes and ranks multiple CVEs or security vulnerability findings by CISA KEV active exploitation, FIRST EPSS probability, NVD CVSS severity, and asset exposure."
+    intents: [VULNERABILITY_TRIAGE_GENERAL]
+    params:
+      query:
+        optional:
+          - name: query
+            type: string
+            intents: ["*"]
+            description: "The full vulnerability triage prompt listing CVEs or security findings to rank and prioritize."
+          - name: cve_id
+            type: string
+            intents: ["*"]
+            description: "One or more CVE identifiers to rank."
+          - name: findings
+            type: string
+            intents: ["*"]
+            description: "Vulnerability findings or CVE list to triage."
+          - name: question
+            type: string
+            intents: ["*"]
+            description: "Alias of query."
+
+output_schema:
+  type: object
+  properties:
+    cve_id:
+      type: string
+    cvss_score:
+      type: number
+    score:
+      type: number
+    base_score:
+      type: number
+    severity:
+      type: string
+    cvss_version:
+      type: string
+    cvss_vector:
+      type: string
+    cisa_kev_exploited:
+      type: boolean
+    epss_score:
+      type: number
+    answer:
+      type: string
+    confidence:
+      type: number
 
 semantics:
   signal_mapping:
     label_field: answer
+    confidence_field: confidence
   supported_intents:
     - CVE_LOOKUP_CVSS
     - VULNERABILITY_TRIAGE_GENERAL
+
+intent_mapping:
+  CVE_LOOKUP_CVSS:
+    endpoint: /cve
+    input:
+      cve_id: { from: "cve_id", how: "CVE identifier such as CVE-2021-44228" }
+    output:
+      cvss_score: { path: "cvss_score" }
+      severity: { path: "severity" }

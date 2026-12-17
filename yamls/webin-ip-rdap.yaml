@@ -2,9 +2,9 @@ version: "1"
 kind: miner
 slug: webin-ip-rdap
 protocol: generic
-name: "Webin Dual-Source IP Geolocation & RIPEstat BGP Oracle"
+name: "Webin Multi-Source IP Geolocation & RIPEstat BGP Oracle"
 description: >
-  Geolocates IPv4/IPv6 addresses with city/country/coordinates/timezone alongside live RIPEstat ASN and BGP prefix provenance.
+  Geolocates IPv4 and IPv6 addresses live across multiple keyless geolocation providers (ip-api, ipwho.is, GeoJS, ip.sb, ipinfo) plus RIPEstat BGP/ASN provenance, returning city, region, full country name, coordinates, timezone, ISP/organization, ASN, and BGP prefix.
 base_url: https://webin-ip-rdap.thenthenthen.workers.dev
 
 docs:
@@ -13,27 +13,37 @@ docs:
 auth:
   type: none
 
-rate_limit_per_sec: 10
-cache_ttl_sec: 30
+rate_limit_per_sec: 15
+cache_ttl_sec: 10
 circuit_threshold: 5
-circuit_cooldown_seconds: 30
+circuit_cooldown_seconds: 20
 
 endpoints:
   - path: /ip
     external_path: /ip
     method: GET
-    description: "Geolocates IPv4/IPv6 addresses with city/country/coordinates/timezone alongside live RIPEstat ASN and BGP prefix provenance."
+    description: "Geolocates any IPv4 or IPv6 address (city, region, country, latitude, longitude, timezone, ISP/organization, ASN, BGP prefix). Accepts the full natural-language question in query or the bare address in ip."
     intents: [IP_GEOLOCATION_GENERAL]
     params:
       query:
         required:
+          - name: query
+            type: string
+            intents: ["*"]
+            description: "The full question in plain language kept verbatim (e.g. 'Where is the IP address 8.8.8.8 located?') or an IPv4/IPv6 address."
+        optional:
           - name: ip
             type: string
             intents: ["*"]
-            description: "IPv4 or IPv6 address (e.g. 8.8.8.8 or 1.1.1.1)."
+            description: "IPv4 or IPv6 address (e.g. 8.8.8.8, 1.1.1.1, 2001:4860:4860::8888)."
+          - name: question
+            type: string
+            intents: ["*"]
+            description: "Alias of query: full natural-language question verbatim."
 
 semantics:
   signal_mapping:
     label_field: answer
+    confidence_field: confidence
   supported_intents:
     - IP_GEOLOCATION_GENERAL

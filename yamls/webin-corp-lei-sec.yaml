@@ -2,9 +2,9 @@ version: "1"
 kind: miner
 slug: webin-corp-lei-sec
 protocol: generic
-name: "Webin GLEIF Global Corporate Registry & SEC Filing Oracle"
+name: "Webin GLEIF Corporate Registry & SEC EDGAR Regulatory Filing Oracle"
 description: >
-  Verifies registered legal entities globally via the GLEIF LEI Registry (legal name, status, jurisdiction, registration authority) and monitors recent SEC EDGAR 10-K/10-Q/8-K filings.
+  Verifies official corporate register records globally via GLEIF LEI and SEC EDGAR, and monitors live SEC EDGAR statutory filings (10-K, 10-Q, 8-K, 20-F, 6-K, DEF 14A, S-1, 13F) with exact acceptance timestamps, accession numbers, XBRL financial/margin figures, direct EDGAR URLs, and US Federal Register regulatory notices.
 base_url: https://webin-corp-lei-sec.thenthenthen.workers.dev
 
 docs:
@@ -14,27 +14,72 @@ auth:
   type: none
 
 rate_limit_per_sec: 10
-cache_ttl_sec: 30
-circuit_threshold: 5
-circuit_cooldown_seconds: 30
+cache_ttl_sec: 15
+circuit_threshold: 6
+circuit_cooldown_seconds: 20
 
 endpoints:
   - path: /corp
     external_path: /corp
     method: GET
-    description: "Verifies registered legal entities globally via the GLEIF LEI Registry (legal name, status, jurisdiction, registration authority) and monitors recent SEC EDGAR 10-K/10-Q/8-K filings."
-    intents: [CORPORATE_REGISTRY_LOOKUP_GENERAL, REGULATORY_FILING_MONITOR_GENERAL]
+    description: "Official corporate register record lookup via GLEIF LEI Registry and SEC EDGAR: incorporation status, legal name, LEI, company registration number, jurisdiction, registered legal address, headquarters, and US filer details."
+    intents: [CORPORATE_REGISTRY_LOOKUP_GENERAL]
     params:
       query:
-        required:
+        optional:
+          - name: query
+            type: string
+            intents: ["*"]
+            description: "The full natural-language question verbatim (e.g. 'What is the incorporation status and registered address for Tesla, Inc.?')."
           - name: company
             type: string
             intents: ["*"]
-            description: "Company name, ticker, or 20-character LEI code."
+            description: "Company legal name, ticker, company number, or 20-character LEI code."
+          - name: jurisdiction
+            type: string
+            intents: ["*"]
+            description: "Optional country or state jurisdiction (e.g. US, US-DE, GB, DE, FR)."
+          - name: question
+            type: string
+            intents: ["*"]
+            description: "Alias of query."
+  - path: /filings
+    external_path: /filings
+    method: GET
+    description: "Monitors official SEC EDGAR statutory filings (10-K, 10-Q, 8-K, 20-F, 6-K, S-1, DEF 14A, 13F) by resolving issuer CIK and querying data.sec.gov/submissions + XBRL companyfacts (revenue, gross/operating margins, net income) plus US Federal Register regulatory notices."
+    intents: [REGULATORY_FILING_MONITOR_GENERAL]
+    params:
+      query:
+        optional:
+          - name: query
+            type: string
+            intents: ["*"]
+            description: "The full regulatory filing question verbatim (e.g. 'Has Tesla filed its latest 10-Q on SEC EDGAR, on what date was it accepted, and what did it disclose about margins?')."
+          - name: entity
+            type: string
+            intents: ["*"]
+            description: "Issuer name, ticker symbol (e.g. TSLA, AAPL, MSFT, NVDA), CIK, or regulator name."
+          - name: company
+            type: string
+            intents: ["*"]
+            description: "Alias of entity."
+          - name: period
+            type: string
+            intents: ["*"]
+            description: "Optional period or time window (e.g. latest, last 30 days, Q3 2026, 2025)."
+          - name: form
+            type: string
+            intents: ["*"]
+            description: "Optional SEC filing form type (10-K, 10-Q, 8-K, 20-F, DEF 14A, S-1)."
+          - name: question
+            type: string
+            intents: ["*"]
+            description: "Alias of query."
 
 semantics:
   signal_mapping:
     label_field: answer
+    confidence_field: confidence
   supported_intents:
     - CORPORATE_REGISTRY_LOOKUP_GENERAL
     - REGULATORY_FILING_MONITOR_GENERAL
