@@ -1,0 +1,4 @@
+.env
+.evalpool_signer.json
+node_modules/
+*.jsonl

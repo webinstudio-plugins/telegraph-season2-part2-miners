@@ -1,0 +1,57 @@
+version: "1"
+kind: miner
+slug: webin-onchain-verify
+protocol: generic
+name: "Webin Multi-Chain RPC Balance, Block Metric & TX Verifier"
+description: >
+  Live JSON-RPC verification of EVM wallet balances, historical block-pinned balances/nonces, and transaction receipt status/gas across Ethereum, Base, Arbitrum, Polygon, Optimism, and BSC.
+base_url: https://webin-onchain-verify.thenthenthen.workers.dev
+
+docs:
+  repository: https://github.com/webinstudio-plugins/telegraph-season2-part2-miners
+
+auth:
+  type: none
+
+rate_limit_per_sec: 10
+cache_ttl_sec: 30
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+
+endpoints:
+  - path: /verify
+    external_path: /verify
+    method: GET
+    description: "Live JSON-RPC verification of EVM wallet balances, historical block-pinned balances/nonces, and transaction receipt status/gas across Ethereum, Base, Arbitrum, Polygon, Optimism, and BSC."
+    intents: [WALLET_BALANCE_CHECK_GENERAL, ONCHAIN_METRIC_VERIFY_GENERAL, ONCHAIN_TX_LOOKUP_GENERAL]
+    params:
+      query:
+        optional:
+          - name: chain
+            type: string
+            intents: ["*"]
+            description: "Chain name (ethereum, polygon, arbitrum, base, optimism, bsc)."
+          - name: address
+            type: string
+            intents: ["*"]
+            description: "EVM address (0x...) for balance or block-pinned metric checks."
+          - name: block
+            type: string
+            intents: ["*"]
+            description: "Optional historical block number for block-pinned verification."
+          - name: tx_hash
+            type: string
+            intents: ["*"]
+            description: "Optional 32-byte transaction hash (0x...) for receipt lookup."
+          - name: query
+            type: string
+            intents: ["*"]
+            description: "Full natural-language on-chain verification question."
+
+semantics:
+  signal_mapping:
+    label_field: answer
+  supported_intents:
+    - WALLET_BALANCE_CHECK_GENERAL
+    - ONCHAIN_METRIC_VERIFY_GENERAL
+    - ONCHAIN_TX_LOOKUP_GENERAL

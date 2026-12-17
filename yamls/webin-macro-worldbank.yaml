@@ -1,0 +1,44 @@
+version: "1"
+kind: miner
+slug: webin-macro-worldbank
+protocol: generic
+name: "Webin World Bank Open Data Macroeconomic Indicator Oracle"
+description: >
+  Authoritative World Bank Open Data v2 macroeconomic series (GDP, CPI inflation, unemployment, trade, renewable energy) across 200+ countries with multi-year YoY comparisons.
+base_url: https://webin-macro-worldbank.thenthenthen.workers.dev
+
+docs:
+  repository: https://github.com/webinstudio-plugins/telegraph-season2-part2-miners
+
+auth:
+  type: none
+
+rate_limit_per_sec: 10
+cache_ttl_sec: 30
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+
+endpoints:
+  - path: /macro
+    external_path: /macro
+    method: GET
+    description: "Authoritative World Bank Open Data v2 macroeconomic series (GDP, CPI inflation, unemployment, trade, renewable energy) across 200+ countries with multi-year YoY comparisons."
+    intents: [MACRO_ECONOMIC_INDICATOR_GENERAL]
+    params:
+      query:
+        required:
+          - name: country
+            type: string
+            intents: ["*"]
+            description: "Country name or ISO code (e.g. USA, DEU, FRA, KOR, JPN, GBR, EU)."
+        optional:
+          - name: indicator
+            type: string
+            intents: ["*"]
+            description: "Macroeconomic indicator name or World Bank code (e.g. inflation, gdp, gdp growth, unemployment, exports, FP.CPI.TOTL.ZG)."
+
+semantics:
+  signal_mapping:
+    label_field: answer
+  supported_intents:
+    - MACRO_ECONOMIC_INDICATOR_GENERAL

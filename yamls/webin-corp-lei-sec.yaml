@@ -1,0 +1,40 @@
+version: "1"
+kind: miner
+slug: webin-corp-lei-sec
+protocol: generic
+name: "Webin GLEIF Global Corporate Registry & SEC Filing Oracle"
+description: >
+  Verifies registered legal entities globally via the GLEIF LEI Registry (legal name, status, jurisdiction, registration authority) and monitors recent SEC EDGAR 10-K/10-Q/8-K filings.
+base_url: https://webin-corp-lei-sec.thenthenthen.workers.dev
+
+docs:
+  repository: https://github.com/webinstudio-plugins/telegraph-season2-part2-miners
+
+auth:
+  type: none
+
+rate_limit_per_sec: 10
+cache_ttl_sec: 30
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+
+endpoints:
+  - path: /corp
+    external_path: /corp
+    method: GET
+    description: "Verifies registered legal entities globally via the GLEIF LEI Registry (legal name, status, jurisdiction, registration authority) and monitors recent SEC EDGAR 10-K/10-Q/8-K filings."
+    intents: [CORPORATE_REGISTRY_LOOKUP_GENERAL, REGULATORY_FILING_MONITOR_GENERAL]
+    params:
+      query:
+        required:
+          - name: company
+            type: string
+            intents: ["*"]
+            description: "Company name, ticker, or 20-character LEI code."
+
+semantics:
+  signal_mapping:
+    label_field: answer
+  supported_intents:
+    - CORPORATE_REGISTRY_LOOKUP_GENERAL
+    - REGULATORY_FILING_MONITOR_GENERAL

@@ -1,0 +1,45 @@
+version: "1"
+kind: miner
+slug: webin-openalex-arxiv
+protocol: generic
+name: "Webin Tri-Source OpenAlex + Crossref DOI + arXiv Literature Oracle"
+description: >
+  Aggregates peer-reviewed scholarly publications from OpenAlex (with retraction flags and OA links), Crossref DOI registry, and arXiv STEM preprints.
+base_url: https://webin-openalex-arxiv.thenthenthen.workers.dev
+
+docs:
+  repository: https://github.com/webinstudio-plugins/telegraph-season2-part2-miners
+
+auth:
+  type: none
+
+rate_limit_per_sec: 10
+cache_ttl_sec: 30
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+
+endpoints:
+  - path: /papers
+    external_path: /papers
+    method: GET
+    description: "Aggregates peer-reviewed scholarly publications from OpenAlex (with retraction flags and OA links), Crossref DOI registry, and arXiv STEM preprints."
+    intents: [ACADEMIC_SEARCH_GENERAL, RESEARCH_SYNTHESIS_GENERAL]
+    params:
+      query:
+        required:
+          - name: query
+            type: string
+            intents: ["*"]
+            description: "Scientific topic, paper title, or keyword query (e.g. sodium-ion battery cycle life, CRISPR Cas9)."
+        optional:
+          - name: year_from
+            type: number
+            intents: ["*"]
+            description: "Optional minimum publication year filter (e.g. 2023)."
+
+semantics:
+  signal_mapping:
+    label_field: answer
+  supported_intents:
+    - ACADEMIC_SEARCH_GENERAL
+    - RESEARCH_SYNTHESIS_GENERAL

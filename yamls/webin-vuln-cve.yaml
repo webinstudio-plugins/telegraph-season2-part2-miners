@@ -1,0 +1,40 @@
+version: "1"
+kind: miner
+slug: webin-vuln-cve
+protocol: generic
+name: "Webin NVD + OSV + CISA KEV Vulnerability Intelligence"
+description: >
+  Live CVE lookup and active-exploitation triage combining NIST NVD 2.0 CVSS scores, OSV.dev advisories, and the CISA Known Exploited Vulnerabilities (KEV) catalog.
+base_url: https://webin-vuln-cve.thenthenthen.workers.dev
+
+docs:
+  repository: https://github.com/webinstudio-plugins/telegraph-season2-part2-miners
+
+auth:
+  type: none
+
+rate_limit_per_sec: 10
+cache_ttl_sec: 30
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+
+endpoints:
+  - path: /cve
+    external_path: /cve
+    method: GET
+    description: "Live CVE lookup and active-exploitation triage combining NIST NVD 2.0 CVSS scores, OSV.dev advisories, and the CISA Known Exploited Vulnerabilities (KEV) catalog."
+    intents: [CVE_LOOKUP_CVSS, VULNERABILITY_TRIAGE_GENERAL]
+    params:
+      query:
+        required:
+          - name: cve
+            type: string
+            intents: ["*"]
+            description: "One or more CVE identifiers (e.g. CVE-2024-3094) or triage query."
+
+semantics:
+  signal_mapping:
+    label_field: answer
+  supported_intents:
+    - CVE_LOOKUP_CVSS
+    - VULNERABILITY_TRIAGE_GENERAL

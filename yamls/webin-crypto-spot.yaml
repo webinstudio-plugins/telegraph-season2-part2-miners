@@ -1,0 +1,48 @@
+version: "1"
+kind: miner
+slug: webin-crypto-spot
+protocol: generic
+name: "Webin Tri-Exchange Crypto Spot Consensus"
+description: >
+  Median USD spot price oracle aggregating live public tickers across Coinbase, Kraken, Binance, and Bitstamp with spread telemetry.
+base_url: https://webin-crypto-spot.thenthenthen.workers.dev
+
+docs:
+  repository: https://github.com/webinstudio-plugins/telegraph-season2-part2-miners
+
+auth:
+  type: none
+
+rate_limit_per_sec: 10
+cache_ttl_sec: 30
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+
+endpoints:
+  - path: /price
+    external_path: /price
+    method: GET
+    description: "Median USD spot price oracle aggregating live public tickers across Coinbase, Kraken, Binance, and Bitstamp with spread telemetry."
+    intents: [CRYPTO_PRICE_USD]
+    params:
+      query:
+        required:
+          - name: symbol
+            type: string
+            intents: ["*"]
+            description: "Crypto asset ticker or name (e.g. BTC, ETH, SOL, BNB, LINK, TAO)."
+
+semantics:
+  signal_mapping:
+    label_field: answer
+  supported_intents:
+    - CRYPTO_PRICE_USD
+
+intent_mapping:
+  CRYPTO_PRICE_USD:
+    endpoint: /price
+    input:
+      symbol: { from: "asset", how: "Uppercase ticker symbol such as BTC, ETH, SOL, BNB" }
+    output:
+      price_usd: { path: "price_usd", unit: "USD" }
+      as_of: { path: "as_of" }

@@ -1,0 +1,39 @@
+version: "1"
+kind: miner
+slug: webin-evm-gas
+protocol: generic
+name: "Webin Multi-Chain EIP-1559 Gas Oracle"
+description: >
+  Live EIP-1559 base fee, priority tip percentiles, and gas price in Gwei queried directly from Ethereum, Base, Arbitrum, Polygon, Optimism, BSC, and Avalanche RPCs.
+base_url: https://webin-evm-gas.thenthenthen.workers.dev
+
+docs:
+  repository: https://github.com/webinstudio-plugins/telegraph-season2-part2-miners
+
+auth:
+  type: none
+
+rate_limit_per_sec: 10
+cache_ttl_sec: 30
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+
+endpoints:
+  - path: /gas
+    external_path: /gas
+    method: GET
+    description: "Live EIP-1559 base fee, priority tip percentiles, and gas price in Gwei queried directly from Ethereum, Base, Arbitrum, Polygon, Optimism, BSC, and Avalanche RPCs."
+    intents: [GAS_PRICE_GENERAL]
+    params:
+      query:
+        required:
+          - name: chain
+            type: string
+            intents: ["*"]
+            description: "Blockchain network name (ethereum, base, arbitrum, polygon, optimism, bsc, avalanche)."
+
+semantics:
+  signal_mapping:
+    label_field: answer
+  supported_intents:
+    - GAS_PRICE_GENERAL

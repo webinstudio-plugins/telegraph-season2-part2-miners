@@ -1,0 +1,45 @@
+version: "1"
+kind: miner
+slug: webin-clinical-fda
+protocol: generic
+name: "Webin ClinicalTrials.gov v2 + OpenFDA + Europe PMC Biomedical Oracle"
+description: >
+  Queries ClinicalTrials.gov API v2 trial registries, official US OpenFDA drug labels, and Europe PMC/PubMed peer-reviewed literature with provenance.
+base_url: https://webin-clinical-fda.thenthenthen.workers.dev
+
+docs:
+  repository: https://github.com/webinstudio-plugins/telegraph-season2-part2-miners
+
+auth:
+  type: none
+
+rate_limit_per_sec: 10
+cache_ttl_sec: 30
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+
+endpoints:
+  - path: /clinical
+    external_path: /clinical
+    method: GET
+    description: "Queries ClinicalTrials.gov API v2 trial registries, official US OpenFDA drug labels, and Europe PMC/PubMed peer-reviewed literature with provenance."
+    intents: [RESEARCH_QUERY_GENERAL, FACT_CHECK_GENERAL]
+    params:
+      query:
+        required:
+          - name: query
+            type: string
+            intents: ["*"]
+            description: "Medical condition, drug name, or NCT trial ID (e.g. semaglutide type 2 diabetes, NCT04516746, metformin)."
+        optional:
+          - name: drug
+            type: string
+            intents: ["*"]
+            description: "Optional exact drug generic or brand name for OpenFDA official label lookup."
+
+semantics:
+  signal_mapping:
+    label_field: answer
+  supported_intents:
+    - RESEARCH_QUERY_GENERAL
+    - FACT_CHECK_GENERAL

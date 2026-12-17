@@ -1,0 +1,39 @@
+version: "1"
+kind: miner
+slug: webin-defillama-tvl
+protocol: generic
+name: "Webin DeFiLlama Live TVL & Chain Liquidity Oracle"
+description: >
+  Authoritative real-time DeFi protocol and chain Total Value Locked (TVL) with per-chain breakdowns queried from DeFiLlama.
+base_url: https://webin-defillama-tvl.thenthenthen.workers.dev
+
+docs:
+  repository: https://github.com/webinstudio-plugins/telegraph-season2-part2-miners
+
+auth:
+  type: none
+
+rate_limit_per_sec: 10
+cache_ttl_sec: 30
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+
+endpoints:
+  - path: /tvl
+    external_path: /tvl
+    method: GET
+    description: "Authoritative real-time DeFi protocol and chain Total Value Locked (TVL) with per-chain breakdowns queried from DeFiLlama."
+    intents: [TVL_LOOKUP_GENERAL]
+    params:
+      query:
+        required:
+          - name: protocol
+            type: string
+            intents: ["*"]
+            description: "DeFi protocol slug or chain name (e.g. aave, uniswap, lido, base, ethereum)."
+
+semantics:
+  signal_mapping:
+    label_field: answer
+  supported_intents:
+    - TVL_LOOKUP_GENERAL

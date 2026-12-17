@@ -1,0 +1,39 @@
+version: "1"
+kind: miner
+slug: webin-ip-rdap
+protocol: generic
+name: "Webin Dual-Source IP Geolocation & RIPEstat BGP Oracle"
+description: >
+  Geolocates IPv4/IPv6 addresses with city/country/coordinates/timezone alongside live RIPEstat ASN and BGP prefix provenance.
+base_url: https://webin-ip-rdap.thenthenthen.workers.dev
+
+docs:
+  repository: https://github.com/webinstudio-plugins/telegraph-season2-part2-miners
+
+auth:
+  type: none
+
+rate_limit_per_sec: 10
+cache_ttl_sec: 30
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+
+endpoints:
+  - path: /ip
+    external_path: /ip
+    method: GET
+    description: "Geolocates IPv4/IPv6 addresses with city/country/coordinates/timezone alongside live RIPEstat ASN and BGP prefix provenance."
+    intents: [IP_GEOLOCATION_GENERAL]
+    params:
+      query:
+        required:
+          - name: ip
+            type: string
+            intents: ["*"]
+            description: "IPv4 or IPv6 address (e.g. 8.8.8.8 or 1.1.1.1)."
+
+semantics:
+  signal_mapping:
+    label_field: answer
+  supported_intents:
+    - IP_GEOLOCATION_GENERAL

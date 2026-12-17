@@ -1,0 +1,40 @@
+version: "1"
+kind: miner
+slug: webin-pubchem-science
+protocol: generic
+name: "Webin NIH PubChem Scientific Compound & Material Property Oracle"
+description: >
+  Retrieves authoritative NIH/NCBI PubChem molecular formula, exact mass, molecular weight, IUPAC name, SMILES, InChIKey, and curated scientific descriptions.
+base_url: https://webin-pubchem-science.thenthenthen.workers.dev
+
+docs:
+  repository: https://github.com/webinstudio-plugins/telegraph-season2-part2-miners
+
+auth:
+  type: none
+
+rate_limit_per_sec: 10
+cache_ttl_sec: 30
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+
+endpoints:
+  - path: /compound
+    external_path: /compound
+    method: GET
+    description: "Retrieves authoritative NIH/NCBI PubChem molecular formula, exact mass, molecular weight, IUPAC name, SMILES, InChIKey, and curated scientific descriptions."
+    intents: [ENTITY_EXTRACTION_GENERAL, QUESTION_ANSWERING_GENERAL]
+    params:
+      query:
+        required:
+          - name: name
+            type: string
+            intents: ["*"]
+            description: "Chemical compound, active pharmaceutical ingredient, or material name (e.g. metformin, lithium carbonate, aspirin, silicon dioxide)."
+
+semantics:
+  signal_mapping:
+    label_field: answer
+  supported_intents:
+    - ENTITY_EXTRACTION_GENERAL
+    - QUESTION_ANSWERING_GENERAL

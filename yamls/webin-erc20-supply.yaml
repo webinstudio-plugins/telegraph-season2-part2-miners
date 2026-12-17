@@ -1,0 +1,51 @@
+version: "1"
+kind: miner
+slug: webin-erc20-supply
+protocol: generic
+name: "Webin On-Chain ERC-20 Total Supply Verifier"
+description: >
+  Direct RPC verification of exact ERC-20 totalSupply(), decimals(), and symbol() on Ethereum, Base, Arbitrum, Polygon, Optimism, and BSC with single-chain and multi-chain breakdowns.
+base_url: https://webin-erc20-supply.thenthenthen.workers.dev
+
+docs:
+  repository: https://github.com/webinstudio-plugins/telegraph-season2-part2-miners
+
+auth:
+  type: none
+
+rate_limit_per_sec: 10
+cache_ttl_sec: 30
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+
+endpoints:
+  - path: /supply
+    external_path: /supply
+    method: GET
+    description: "Direct RPC verification of exact ERC-20 totalSupply(), decimals(), and symbol() on Ethereum, Base, Arbitrum, Polygon, Optimism, and BSC with single-chain and multi-chain breakdowns."
+    intents: [TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL]
+    params:
+      query:
+        optional:
+          - name: token
+            type: string
+            intents: ["*"]
+            description: "Token symbol (e.g. USDC, USDT, DAI, WBTC, WETH, UNI, LINK) or query text."
+          - name: chain
+            type: string
+            intents: ["*"]
+            description: "Chain name (ethereum, base, arbitrum, polygon, optimism, bsc)."
+          - name: address
+            type: string
+            intents: ["*"]
+            description: "Optional ERC-20 contract address (0x...)."
+          - name: query
+            type: string
+            intents: ["*"]
+            description: "Natural-language token supply question."
+
+semantics:
+  signal_mapping:
+    label_field: answer
+  supported_intents:
+    - TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL

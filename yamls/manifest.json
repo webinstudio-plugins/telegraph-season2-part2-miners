@@ -1,0 +1,142 @@
+{
+  "generated_at_utc": "2026-12-17T00:30:54.570Z",
+  "count": 14,
+  "miners": [
+    {
+      "slug": "webin-fx-consensus",
+      "worker_url": "https://webin-fx-consensus.thenthenthen.workers.dev",
+      "raw_yaml_url": "https://raw.githubusercontent.com/webinstudio-plugins/telegraph-season2-part2-miners/main/yamls/webin-fx-consensus.yaml",
+      "yaml_sha256": "0x95111325d8eebf8c5a0305f1b2e42b7c3050ae9d29e2f521cd66fc6ff0425ae2",
+      "intents": [
+        "FX_NOW_EUR",
+        "FX_NOW_CAD",
+        "FX_NOW_SEK"
+      ]
+    },
+    {
+      "slug": "webin-crypto-spot",
+      "worker_url": "https://webin-crypto-spot.thenthenthen.workers.dev",
+      "raw_yaml_url": "https://raw.githubusercontent.com/webinstudio-plugins/telegraph-season2-part2-miners/main/yamls/webin-crypto-spot.yaml",
+      "yaml_sha256": "0x519945812343e588b86f7109bbce91e64a39b98c4f5fd9c6ba63992f27c1d67e",
+      "intents": [
+        "CRYPTO_PRICE_USD"
+      ]
+    },
+    {
+      "slug": "webin-evm-gas",
+      "worker_url": "https://webin-evm-gas.thenthenthen.workers.dev",
+      "raw_yaml_url": "https://raw.githubusercontent.com/webinstudio-plugins/telegraph-season2-part2-miners/main/yamls/webin-evm-gas.yaml",
+      "yaml_sha256": "0x0229e94dc8a508cf1757a0ac530c943e7d47a2b2d67b591d7ff9b4992f4999e4",
+      "intents": [
+        "GAS_PRICE_GENERAL"
+      ]
+    },
+    {
+      "slug": "webin-erc20-supply",
+      "worker_url": "https://webin-erc20-supply.thenthenthen.workers.dev",
+      "raw_yaml_url": "https://raw.githubusercontent.com/webinstudio-plugins/telegraph-season2-part2-miners/main/yamls/webin-erc20-supply.yaml",
+      "yaml_sha256": "0x1a93df37f5a34cea81053c3f6a7de266676857e5052a3017f90d1cf27870c72e",
+      "intents": [
+        "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL"
+      ]
+    },
+    {
+      "slug": "webin-onchain-verify",
+      "worker_url": "https://webin-onchain-verify.thenthenthen.workers.dev",
+      "raw_yaml_url": "https://raw.githubusercontent.com/webinstudio-plugins/telegraph-season2-part2-miners/main/yamls/webin-onchain-verify.yaml",
+      "yaml_sha256": "0x9e149483ebe91e01ee5cbf90b8bb13b3a5bddab633a5f2aecff6a56ad1e9fc96",
+      "intents": [
+        "WALLET_BALANCE_CHECK_GENERAL",
+        "ONCHAIN_METRIC_VERIFY_GENERAL",
+        "ONCHAIN_TX_LOOKUP_GENERAL"
+      ]
+    },
+    {
+      "slug": "webin-defillama-tvl",
+      "worker_url": "https://webin-defillama-tvl.thenthenthen.workers.dev",
+      "raw_yaml_url": "https://raw.githubusercontent.com/webinstudio-plugins/telegraph-season2-part2-miners/main/yamls/webin-defillama-tvl.yaml",
+      "yaml_sha256": "0x4449bd68167ef186bdfc5c44adeb2bfffaf8f65be4cf76000ef8e5f89327f4d7",
+      "intents": [
+        "TVL_LOOKUP_GENERAL"
+      ]
+    },
+    {
+      "slug": "webin-vuln-cve",
+      "worker_url": "https://webin-vuln-cve.thenthenthen.workers.dev",
+      "raw_yaml_url": "https://raw.githubusercontent.com/webinstudio-plugins/telegraph-season2-part2-miners/main/yamls/webin-vuln-cve.yaml",
+      "yaml_sha256": "0x8278ae5212d3f6f053ab778990308e0521732fc3ba72da469a5cc31810037deb",
+      "intents": [
+        "CVE_LOOKUP_CVSS",
+        "VULNERABILITY_TRIAGE_GENERAL"
+      ]
+    },
+    {
+      "slug": "webin-corp-lei-sec",
+      "worker_url": "https://webin-corp-lei-sec.thenthenthen.workers.dev",
+      "raw_yaml_url": "https://raw.githubusercontent.com/webinstudio-plugins/telegraph-season2-part2-miners/main/yamls/webin-corp-lei-sec.yaml",
+      "yaml_sha256": "0x38f9fc4a6cf0e85ac82d261085b2c8c46c7eb757c9d3b46c81a2f1a5ca9b6219",
+      "intents": [
+        "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+        "REGULATORY_FILING_MONITOR_GENERAL"
+      ]
+    },
+    {
+      "slug": "webin-weather-meteo",
+      "worker_url": "https://webin-weather-meteo.thenthenthen.workers.dev",
+      "raw_yaml_url": "https://raw.githubusercontent.com/webinstudio-plugins/telegraph-season2-part2-miners/main/yamls/webin-weather-meteo.yaml",
+      "yaml_sha256": "0x3cf67cd0d3df90aa3184e8efb1f5dae900d9ebe299bb42d6a050f9be5cf105b9",
+      "intents": [
+        "WEATHER_FORECAST_GENERAL",
+        "STORM_ALERT_GENERAL"
+      ]
+    },
+    {
+      "slug": "webin-ip-rdap",
+      "worker_url": "https://webin-ip-rdap.thenthenthen.workers.dev",
+      "raw_yaml_url": "https://raw.githubusercontent.com/webinstudio-plugins/telegraph-season2-part2-miners/main/yamls/webin-ip-rdap.yaml",
+      "yaml_sha256": "0xbad12949b88a934bee7e70aac1ae5c3bcdc68132f7cb02d297575a71229d9a58",
+      "intents": [
+        "IP_GEOLOCATION_GENERAL"
+      ]
+    },
+    {
+      "slug": "webin-clinical-fda",
+      "worker_url": "https://webin-clinical-fda.thenthenthen.workers.dev",
+      "raw_yaml_url": "https://raw.githubusercontent.com/webinstudio-plugins/telegraph-season2-part2-miners/main/yamls/webin-clinical-fda.yaml",
+      "yaml_sha256": "0x109be32a31b57c4dfd1e1961e94865d11b8e162cff8fff41b08fc420e45c9d76",
+      "intents": [
+        "RESEARCH_QUERY_GENERAL",
+        "FACT_CHECK_GENERAL"
+      ]
+    },
+    {
+      "slug": "webin-openalex-arxiv",
+      "worker_url": "https://webin-openalex-arxiv.thenthenthen.workers.dev",
+      "raw_yaml_url": "https://raw.githubusercontent.com/webinstudio-plugins/telegraph-season2-part2-miners/main/yamls/webin-openalex-arxiv.yaml",
+      "yaml_sha256": "0x315d37d6c8885f0a80dcb1667be26cdc19dcfad8eeefbe44cc21c27eb7ba97e9",
+      "intents": [
+        "ACADEMIC_SEARCH_GENERAL",
+        "RESEARCH_SYNTHESIS_GENERAL"
+      ]
+    },
+    {
+      "slug": "webin-macro-worldbank",
+      "worker_url": "https://webin-macro-worldbank.thenthenthen.workers.dev",
+      "raw_yaml_url": "https://raw.githubusercontent.com/webinstudio-plugins/telegraph-season2-part2-miners/main/yamls/webin-macro-worldbank.yaml",
+      "yaml_sha256": "0x529500eeeafd7407a45e49f34ee04e6b3953dd214bd1fa47058c6dc4e4f84720",
+      "intents": [
+        "MACRO_ECONOMIC_INDICATOR_GENERAL"
+      ]
+    },
+    {
+      "slug": "webin-pubchem-science",
+      "worker_url": "https://webin-pubchem-science.thenthenthen.workers.dev",
+      "raw_yaml_url": "https://raw.githubusercontent.com/webinstudio-plugins/telegraph-season2-part2-miners/main/yamls/webin-pubchem-science.yaml",
+      "yaml_sha256": "0x82d9f2efe7a4d0c85934b01bafda3018cd6d96c261c67cdf2386077f945c6839",
+      "intents": [
+        "ENTITY_EXTRACTION_GENERAL",
+        "QUESTION_ANSWERING_GENERAL"
+      ]
+    }
+  ]
+}

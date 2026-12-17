@@ -1,0 +1,72 @@
+version: "1"
+kind: miner
+slug: webin-fx-consensus
+protocol: generic
+name: "Webin Dual-Source ECB + OpenER FX Consensus"
+description: >
+  Consensus USD foreign-exchange reference rates cross-checking European Central Bank (Frankfurter) and Open Exchange Rates with spread telemetry.
+base_url: https://webin-fx-consensus.thenthenthen.workers.dev
+
+docs:
+  repository: https://github.com/webinstudio-plugins/telegraph-season2-part2-miners
+
+auth:
+  type: none
+
+rate_limit_per_sec: 10
+cache_ttl_sec: 30
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+
+endpoints:
+  - path: /fx
+    external_path: /fx
+    method: GET
+    description: "Consensus USD foreign-exchange reference rates cross-checking European Central Bank (Frankfurter) and Open Exchange Rates with spread telemetry."
+    intents: [FX_NOW_EUR, FX_NOW_CAD, FX_NOW_SEK]
+    params:
+      query:
+        required:
+          - name: to
+            type: string
+            intents: ["*"]
+            description: "Three-letter quote currency ISO 4217 code (e.g. EUR, CAD, SEK)."
+        optional:
+          - name: from
+            type: string
+            intents: ["*"]
+            description: "Three-letter base currency ISO 4217 code (default USD)."
+
+semantics:
+  signal_mapping:
+    label_field: answer
+  supported_intents:
+    - FX_NOW_EUR
+    - FX_NOW_CAD
+    - FX_NOW_SEK
+
+intent_mapping:
+  FX_NOW_EUR:
+    endpoint: /fx
+    input:
+      from: { from: "const", value: "USD" }
+      to: { from: "const", value: "EUR" }
+    output:
+      rate: { path: "rate", unit: "quote per base" }
+      as_of: { path: "date" }
+  FX_NOW_CAD:
+    endpoint: /fx
+    input:
+      from: { from: "const", value: "USD" }
+      to: { from: "const", value: "CAD" }
+    output:
+      rate: { path: "rate", unit: "quote per base" }
+      as_of: { path: "date" }
+  FX_NOW_SEK:
+    endpoint: /fx
+    input:
+      from: { from: "const", value: "USD" }
+      to: { from: "const", value: "SEK" }
+    output:
+      rate: { path: "rate", unit: "quote per base" }
+      as_of: { path: "date" }

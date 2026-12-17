@@ -1,0 +1,40 @@
+version: "1"
+kind: miner
+slug: webin-weather-meteo
+protocol: generic
+name: "Webin Open-Meteo Global Weather & NWS Storm Alert Oracle"
+description: >
+  Global 24-hour weather forecasts (temperature range, precipitation probability, wind speed/gusts) via Open-Meteo plus active NOAA/NWS severe storm alerts.
+base_url: https://webin-weather-meteo.thenthenthen.workers.dev
+
+docs:
+  repository: https://github.com/webinstudio-plugins/telegraph-season2-part2-miners
+
+auth:
+  type: none
+
+rate_limit_per_sec: 10
+cache_ttl_sec: 30
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+
+endpoints:
+  - path: /weather
+    external_path: /weather
+    method: GET
+    description: "Global 24-hour weather forecasts (temperature range, precipitation probability, wind speed/gusts) via Open-Meteo plus active NOAA/NWS severe storm alerts."
+    intents: [WEATHER_FORECAST_GENERAL, STORM_ALERT_GENERAL]
+    params:
+      query:
+        required:
+          - name: location
+            type: string
+            intents: ["*"]
+            description: "Resolvable city or location name (e.g. Reykjavik, Miami, Mumbai, Seoul)."
+
+semantics:
+  signal_mapping:
+    label_field: answer
+  supported_intents:
+    - WEATHER_FORECAST_GENERAL
+    - STORM_ALERT_GENERAL
