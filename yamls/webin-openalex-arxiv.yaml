@@ -43,31 +43,9 @@ endpoints:
             type: number
             intents: ["*"]
             description: "Optional minimum publication year filter (e.g. 2024)."
-  - path: /synthesis
-    external_path: /synthesis
-    method: GET
-    description: "Multi-source scholarly research synthesis reconstructing abstracts across OpenAlex, Europe PMC, arXiv, and Crossref to synthesize key empirical findings with inline citations and DOIs."
-    intents: [RESEARCH_SYNTHESIS_GENERAL]
-    params:
-      query:
-        optional:
-          - name: query
-            type: string
-            intents: ["*"]
-            description: "The full research synthesis question verbatim (e.g. 'Summarize what the latest studies say about coffee and longevity across multiple sources.')."
-          - name: question
-            type: string
-            intents: ["*"]
-            description: "Alias of query: research synthesis question verbatim."
-          - name: topic
-            type: string
-            intents: ["*"]
-            description: "Research topic to synthesize."
-
 semantics:
   signal_mapping:
     label_field: answer
     confidence_field: confidence
   supported_intents:
     - ACADEMIC_SEARCH_GENERAL
-    - RESEARCH_SYNTHESIS_GENERAL

@@ -19,26 +19,6 @@ circuit_threshold: 8
 circuit_cooldown_seconds: 15
 
 endpoints:
-  - path: /entities
-    external_path: /entities
-    method: GET
-    description: "Extracts named entities (People, Organizations, Locations, Dates, Monetary Amounts, Identifiers) with exact 0-based character offsets and live Wikipedia entity typing from any supplied text."
-    intents: [ENTITY_EXTRACTION_GENERAL]
-    params:
-      query:
-        optional:
-          - name: text
-            type: string
-            intents: ["*"]
-            description: "The unstructured text passage from which to extract named entities."
-          - name: query
-            type: string
-            intents: ["*"]
-            description: "The full entity extraction request verbatim (including the target text)."
-          - name: question
-            type: string
-            intents: ["*"]
-            description: "Alias of query."
   - path: /qa
     external_path: /qa
     method: GET
@@ -69,5 +49,4 @@ semantics:
     label_field: answer
     confidence_field: confidence
   supported_intents:
-    - ENTITY_EXTRACTION_GENERAL
     - QUESTION_ANSWERING_GENERAL

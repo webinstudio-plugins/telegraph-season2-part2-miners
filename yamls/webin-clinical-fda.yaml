@@ -39,31 +39,9 @@ endpoints:
             type: string
             intents: ["*"]
             description: "Optional topic string."
-  - path: /fact-check
-    external_path: /fact-check
-    method: GET
-    description: "Fact-checks a specific claim or statement against Wikipedia, OpenAlex scholarly abstracts, PubMed, and OpenFDA, returning an explicit verdict (true, false, partly_true, unverified) with direct evidence sentences and source URLs."
-    intents: [FACT_CHECK_GENERAL]
-    params:
-      query:
-        optional:
-          - name: claim
-            type: string
-            intents: ["*"]
-            description: "The specific claim or statement to verify (e.g. 'Drinking coffee stunts your growth')."
-          - name: query
-            type: string
-            intents: ["*"]
-            description: "The full fact-check request verbatim (e.g. 'Is it true that drinking coffee stunts your growth? Verify this claim.')."
-          - name: question
-            type: string
-            intents: ["*"]
-            description: "Alias of query."
-
 semantics:
   signal_mapping:
     label_field: answer
     confidence_field: confidence
   supported_intents:
     - RESEARCH_QUERY_GENERAL
-    - FACT_CHECK_GENERAL

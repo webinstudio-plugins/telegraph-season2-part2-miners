@@ -71,40 +71,10 @@ endpoints:
             type: string
             intents: ["*"]
             description: "Optional historical block number."
-  - path: /metric
-    external_path: /metric
-    method: GET
-    description: "Verifies on-chain metrics at latest or pinned block heights: block headers/gas/tx count, wallet balances, ERC-20 totalSupply(), contract storage slots, and transaction receipts."
-    intents: [ONCHAIN_METRIC_VERIFY_GENERAL]
-    params:
-      query:
-        optional:
-          - name: query
-            type: string
-            intents: ["*"]
-            description: "The full natural-language on-chain verification question verbatim."
-          - name: chain
-            type: string
-            intents: ["*"]
-            description: "Blockchain network name."
-          - name: address
-            type: string
-            intents: ["*"]
-            description: "Optional EVM address or contract address."
-          - name: block
-            type: string
-            intents: ["*"]
-            description: "Optional block number."
-          - name: tx_hash
-            type: string
-            intents: ["*"]
-            description: "Optional transaction hash."
-
 semantics:
   signal_mapping:
     label_field: answer
     confidence_field: confidence
   supported_intents:
     - WALLET_BALANCE_CHECK_GENERAL
-    - ONCHAIN_METRIC_VERIFY_GENERAL
     - ONCHAIN_TX_LOOKUP_GENERAL
