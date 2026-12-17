@@ -7,7 +7,7 @@ This document describes the provenance, construction, and quality controls used 
 - **EIP-191 Submitter Address:** `0x8d236e13f37D68A1353F374b59967f61E47FC6cd`
 - **Public Row-State Audit Endpoint:**
   https://devnode.telegraphprotocol.com/api/evalpool/submissions/mine?submitter=0x8d236e13f37D68A1353F374b59967f61E47FC6cd&limit=500
-- **Admitted Volume (Wave 1 + Wave 2, 2026-12-17 UTC):** **320 admitted rows across 34 canonical intents** (17 no-key deterministic/hybrid `truth_source` descriptors + 303 `preference_pair` rows with expert `truth` references).
+- **Admitted Volume (Waves 1 + 2 + 3, 2026-12-17 UTC):** **386 admitted rows across 43 canonical intents** (17 no-key deterministic/hybrid `truth_source` descriptors + 369 `preference_pair` rows with expert `truth` references, including all 7 previously 0-submitter intents on the network).
 
 ## Provenance Categories
 

@@ -43,11 +43,12 @@ Strict Telegraph V2 YAML descriptors and exact SHA-256 hashes (LF-normalized) ar
 
 Full reproducible MCP usage, Escrow accounting receipts (`receipt_hash` / `signal_hash`), and incumbent miner gap findings across Missions 16, 17, and 18 are documented in `docs/MCP_EVIDENCE.md`.
 
-## 4. Evaluation Pool Contributions (320 Admitted Rows Across 34 Intents)
+## 4. Evaluation Pool Contributions (386 Admitted Rows Across 43 Intents)
 
 - EIP-191 Submitter Address: `0x8d236e13f37D68A1353F374b59967f61E47FC6cd`
 - Live verification read endpoint:
   https://devnode.telegraphprotocol.com/api/evalpool/submissions/mine?submitter=0x8d236e13f37D68A1353F374b59967f61E47FC6cd&limit=500
+- Seeded all 7 previously 0-row / 0-submitter intents (`PACKAGE_STATUS_GENERAL`, `DEEPFAKE_DETECTION_GENERAL`, `MEDIA_AUTHENTICITY_CHECK_GENERAL`, `IMAGE_VERIFICATION_GENERAL`, `VIDEO_VERIFICATION_GENERAL`, `KYC_BIOMETRIC_LIVENESS_GENERAL`, `TRAVEL_TRANSIT_LOCK_GENERAL`), unlocked 3rd-submitter activation on `TELEGRAPH_KNOWLEDGE_GENERAL`, and admitted 17 free no-key deterministic/hybrid truth sources.
 - Complete provenance and deterministic-fixture methodology (with zero private rows leaked): `eval-pool/METHODOLOGY.md`
 
 ## 5. License & Safety Notice
