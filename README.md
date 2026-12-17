@@ -51,6 +51,18 @@ Full reproducible MCP usage, Escrow accounting receipts (`receipt_hash` / `signa
 - Seeded all 7 previously 0-row / 0-submitter intents (`PACKAGE_STATUS_GENERAL`, `DEEPFAKE_DETECTION_GENERAL`, `MEDIA_AUTHENTICITY_CHECK_GENERAL`, `IMAGE_VERIFICATION_GENERAL`, `VIDEO_VERIFICATION_GENERAL`, `KYC_BIOMETRIC_LIVENESS_GENERAL`, `TRAVEL_TRANSIT_LOCK_GENERAL`), unlocked 3rd-submitter activation on `TELEGRAPH_KNOWLEDGE_GENERAL`, and admitted 17 free no-key deterministic/hybrid truth sources.
 - Complete provenance and deterministic-fixture methodology (with zero private rows leaked): `eval-pool/METHODOLOGY.md`
 
-## 5. License & Safety Notice
+## 5. Track 2 Evaluator Adapters (3 Benchmark-Verified `lora-v2` MiniCheck Deltas)
+
+Three genuine `abi: lora-v2` safetensors evaluator adapters trained on Telegraph's released fine-tuned MiniCheck-DeBERTa-v3-Large foundation (`full-ft-ref-v4-seed1`, `foundation_hash = ec915083f2861de46875bfafee1a9c93070d81d71a91cb22689a4adb4705b726`) for zero-active Season II Part 2 `judgment` parent families:
+
+| Family Prefix | Mission | Class | Held-Out VAL (64 pairs) | Free-Form OOD (12 pairs) | General Sanity | Ethereum Keccak-256 (`wasmHash`) |
+|---|---|---|---|---|---|---|
+| `DOCUMENT_AUTHENTICITY` | Mission #16 | `judgment` | `53.1%` → **`96.9%`** (+43.8%, ρ `0.056` → `0.578`) | `50.0%` → **`75.0%`** (+25.0%) | `12/12` | `0xd41dff70e96d212ffa7d5c7b5d7e0967dbaf920ecab45ee889b9e36edf7ded25` |
+| `B2B_IDENTITY_ENRICHMENT` | Mission #16 | `judgment` | `67.2%` → **`98.4%`** (+31.2%, ρ `0.261` → `0.611`) | `83.3%` → **`100.0%`** (+16.7%) | `12/12` | `0x43e638a54827e6052dacc58725abfca810d276a7fb4f834c3dff00e2da923b11` |
+| `CODE_PATCH_VERIFY` | Mission #18 | `judgment` | `76.6%` → **`95.3%`** (+18.8%, ρ `0.243` → `0.813`) | `83.3%` → **`100.0%`** (+16.7%) | `12/12` | `0x28fc61f08491490f63aad48ca6de34aab90f5c8a72c85a18512b204ae210fcd8` |
+
+Full benchmark methodology, zero-shortcut dataset quality gate proofs, Stage-1 Go-spec validator, reproducible scripts, and manifest: `evaluator-adapters/README.md` and `evaluator-adapters/manifest.json`.
+
+## 6. License & Safety Notice
 
 MIT License. All biomedical and engineering outputs are decision-support research references sourced from public government and scholarly registries; they do not replace licensed clinical or safety-critical engineering judgment.

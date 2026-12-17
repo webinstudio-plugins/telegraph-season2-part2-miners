@@ -1,0 +1,186 @@
+{
+  "intent": "CODE_PATCH_VERIFY",
+  "child_intent": "CODE_PATCH_VERIFY_GENERAL",
+  "class": "judgment",
+  "best_epoch": 1,
+  "total_seconds": 400.1,
+  "foundation_record": {
+    "base_model": "c:\\Users\\user\\Desktop\\work\\\uc218\uc775\uc2e4\ud589_202612\\telegraph-season2-part2\\evaluator-adapters\\foundation\\training-base",
+    "foundation_identity": "ec915083f2861de46875bfafee1a9c93070d81d71a91cb22689a4adb4705b726",
+    "upstream_model": "lytang/MiniCheck-DeBERTa-v3-Large",
+    "upstream_revision": "2f2d01a54fa022a7ffadb76260e1ea8bc88c82bb",
+    "base_model_sha256": "49bca68b9a2988f5ded2fe43407460d1c0e97b42b902ead7d2b699841b84b891",
+    "base_config_sha256": "5116f3a0490b00a695ef87f14eb7c33a38ae8970115e5fcdab226c29ebf0512d",
+    "tokenizer_sha256": "8bfb874b90f3b3ea9481289bf351eef77462f0935f526ea107f53789708cc5d4"
+  },
+  "dataset_gate": {
+    "ok": true,
+    "n": 160,
+    "warnings": [],
+    "metrics": {
+      "reference_share": 1.0,
+      "reference_overlap_acc": 0.6875,
+      "reference_equals_chosen": 0.0,
+      "unique_rejected_frac": 1.0,
+      "top_rejected_share": 0.0063,
+      "length_shortcut_acc": 0.5,
+      "eval_negative_leak": 0.0,
+      "surface_probe_acc": 0.375,
+      "mean_len_chosen": 153.1,
+      "mean_len_rejected": 153.0
+    },
+    "failures": []
+  },
+  "baseline_foundation": {
+    "val": {
+      "n": 64,
+      "wins": 49,
+      "accuracy": 0.7656,
+      "val_loss": 1.01854,
+      "mean_margin": 1.3606,
+      "spearman": 0.2432,
+      "mean_chosen": 4.2909,
+      "mean_rejected": 2.9303
+    },
+    "ood": {
+      "n": 12,
+      "wins": 10,
+      "accuracy": 0.8333,
+      "val_loss": 0.6009,
+      "mean_margin": 0.2624,
+      "spearman": 0.4695,
+      "mean_chosen": 5.8978,
+      "mean_rejected": 5.6354
+    },
+    "general_sanity": {
+      "n": 12,
+      "wins": 12,
+      "accuracy": 1.0,
+      "val_loss": 0.34141,
+      "mean_margin": 1.8202,
+      "spearman": 0.6742,
+      "mean_chosen": 5.7704,
+      "mean_rejected": 3.9502
+    }
+  },
+  "trained_adapter": {
+    "val": {
+      "n": 64,
+      "wins": 61,
+      "accuracy": 0.9531,
+      "val_loss": 0.11764,
+      "mean_margin": 6.0325,
+      "spearman": 0.8132,
+      "mean_chosen": 2.3428,
+      "mean_rejected": -3.6897
+    },
+    "ood": {
+      "n": 12,
+      "wins": 12,
+      "accuracy": 1.0,
+      "val_loss": 0.08321,
+      "mean_margin": 5.8684,
+      "spearman": 0.8427,
+      "mean_chosen": 4.4126,
+      "mean_rejected": -1.4558
+    },
+    "general_sanity": {
+      "n": 12,
+      "wins": 12,
+      "accuracy": 1.0,
+      "val_loss": 0.0833,
+      "mean_margin": 5.7444,
+      "spearman": 0.7344,
+      "mean_chosen": 4.998,
+      "mean_rejected": -0.7464
+    }
+  },
+  "deltas": {
+    "val_accuracy_gain": 0.1875,
+    "val_wins_gain": 12,
+    "val_spearman_gain": 0.57,
+    "val_margin_gain": 4.6719,
+    "ood_accuracy_gain": 0.1667,
+    "ood_wins_gain": 2,
+    "ood_spearman_gain": 0.3732
+  },
+  "package_validation": {
+    "stage1_valid": true,
+    "intent": "CODE_PATCH_VERIFY",
+    "class": "judgment",
+    "abi": "lora-v2",
+    "format_version": 2,
+    "foundation_hash": "ec915083f2861de46875bfafee1a9c93070d81d71a91cb22689a4adb4705b726",
+    "foundation_version": "minicheck-deberta-v3-large",
+    "tokenizer_hash": "8bfb874b90f3b3ea9481289bf351eef77462f0935f526ea107f53789708cc5d4",
+    "rank": 8,
+    "alpha": 16.0,
+    "target_modules": [
+      "attn.key",
+      "attn.out",
+      "attn.query",
+      "attn.value"
+    ],
+    "max_tokens": 512,
+    "tensors": 194,
+    "delta_bytes": 6299656,
+    "file_bytes": 6317360,
+    "sha256": "374e53328c6549df8c09cbcde25886dae57c46fca6bf97398576865829524a6e",
+    "keccak256": "0x28fc61f08491490f63aad48ca6de34aab90f5c8a72c85a18512b204ae210fcd8",
+    "training": {
+      "family": "CODE_PATCH_VERIFY",
+      "trainer": "telegraph-s2p2-minicheck-lora-v2",
+      "backbone": "lytang/MiniCheck-DeBERTa-v3-Large",
+      "backbone_version": "full-ft-ref-v4-seed1",
+      "children": [
+        {
+          "intent": "CODE_PATCH_VERIFY_GENERAL",
+          "dataset_version": "s2p2-v2-heldout",
+          "pairs": 236,
+          "accuracy": 0.9531,
+          "spearman": 0.8132,
+          "held_out": true
+        }
+      ]
+    },
+    "keccak256_cross_verified_noble": true,
+    "export_graph_equivalence_max_abs_diff": 3.81e-06
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "seconds": 338.2,
+      "train_bt_loss": 0.64292,
+      "val": {
+        "n": 64,
+        "wins": 61,
+        "accuracy": 0.9531,
+        "val_loss": 0.11764,
+        "mean_margin": 6.0325,
+        "spearman": 0.8132,
+        "mean_chosen": 2.3428,
+        "mean_rejected": -3.6897
+      },
+      "ood": {
+        "n": 12,
+        "wins": 12,
+        "accuracy": 1.0,
+        "val_loss": 0.08321,
+        "mean_margin": 5.8684,
+        "spearman": 0.8427,
+        "mean_chosen": 4.4126,
+        "mean_rejected": -1.4558
+      },
+      "general_sanity": {
+        "n": 12,
+        "wins": 12,
+        "accuracy": 1.0,
+        "val_loss": 0.0833,
+        "mean_margin": 5.7444,
+        "spearman": 0.7344,
+        "mean_chosen": 4.998,
+        "mean_rejected": -0.7464
+      }
+    }
+  ]
+}

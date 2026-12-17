@@ -1,0 +1,411 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-12-17T05:14:25Z",
+  "season": "Telegraph Protocol Season II \u2014 Part 2 (Track 2: Evaluator Adapters)",
+  "repository": "https://github.com/webinstudio-plugins/telegraph-season2-part2-miners",
+  "foundation": {
+    "release": "minicheck-deberta-v3-large-512-with-ref-v1-with-training-base",
+    "upstream_model": "lytang/MiniCheck-DeBERTa-v3-Large",
+    "upstream_revision": "2f2d01a54fa022a7ffadb76260e1ea8bc88c82bb",
+    "foundation_revision": "full-ft-ref-v4-seed1",
+    "foundation_version": "minicheck-deberta-v3-large",
+    "foundation_hash": "ec915083f2861de46875bfafee1a9c93070d81d71a91cb22689a4adb4705b726",
+    "tokenizer_hash": "8bfb874b90f3b3ea9481289bf351eef77462f0935f526ea107f53789708cc5d4",
+    "engine_hash": "7927d9c857e575ac21b3f2a7b6d5b2fa0d1af8f2c8dd68ef75078ff56ef9a5e8",
+    "training_base_model_sha256": "49bca68b9a2988f5ded2fe43407460d1c0e97b42b902ead7d2b699841b84b891",
+    "training_base_config_sha256": "5116f3a0490b00a695ef87f14eb7c33a38ae8970115e5fcdab226c29ebf0512d",
+    "max_tokens": 512
+  },
+  "on_chain_registration_params": {
+    "network": "Ethereum Sepolia (chainId 11155111)",
+    "diamond": "0x72a70e949362670Bf8bceAd24eFC5b8f950aa08b",
+    "test_usdc": "0xcc194e1a843B658526D0D5C431f670028582Ae17",
+    "bond_usdc_per_adapter": "0.10",
+    "bond_units_6dec": 100000,
+    "function": "registerWasm(bytes32 wasmHash, string wasmUrl, string intent, address feeAddress, string wasmRunnableUrl)",
+    "runnable_requirement": "Validators call POST wasmRunnableUrl before downloading; serve via official telegraph-wasm-baseline cmd/adapterexec behind public HTTPS."
+  },
+  "adapters": [
+    {
+      "family": "DOCUMENT_AUTHENTICITY",
+      "register_on": "DOCUMENT_AUTHENTICITY",
+      "child_intent": "DOCUMENT_AUTHENTICITY_GENERAL",
+      "class": "judgment",
+      "mission": "Mission #16 \u2014 Business & Commerce (Outcome 04: Purchase & Invoice Reconciliation)",
+      "live_network_context": {
+        "active_adapters_at_build": 0,
+        "miners_at_build": 19,
+        "eligible_evalpool_pairs": 207,
+        "evalpool_submitters": 4,
+        "live_foundation_win_rate": 0.6786,
+        "live_foundation_tally": "19/28"
+      },
+      "artifact": {
+        "filename": "DOCUMENT_AUTHENTICITY.safetensors",
+        "file_bytes": 6317368,
+        "abi": "lora-v2",
+        "format_version": 2,
+        "rank": 8,
+        "alpha": 16.0,
+        "target_modules": [
+          "attn.key",
+          "attn.out",
+          "attn.query",
+          "attn.value"
+        ],
+        "max_tokens": 512,
+        "tensors": 194,
+        "dtype": "F32",
+        "keccak256": "0xd41dff70e96d212ffa7d5c7b5d7e0967dbaf920ecab45ee889b9e36edf7ded25",
+        "keccak256_cross_verified_noble": true,
+        "sha256": "3dd9824e117139c7340cd9d24c8a7d68e5e4a955c52d2dfd9e25a9077642f58e",
+        "stage1_valid": true,
+        "export_graph_equivalence_max_abs_diff": 6.79e-06,
+        "raw_url": "https://raw.githubusercontent.com/webinstudio-plugins/telegraph-season2-part2-miners/main/evaluator-adapters/DOCUMENT_AUTHENTICITY/DOCUMENT_AUTHENTICITY.safetensors",
+        "github_blob_url": "https://github.com/webinstudio-plugins/telegraph-season2-part2-miners/blob/main/evaluator-adapters/DOCUMENT_AUTHENTICITY/DOCUMENT_AUTHENTICITY.safetensors",
+        "benchmark_report_url": "https://github.com/webinstudio-plugins/telegraph-season2-part2-miners/blob/main/evaluator-adapters/DOCUMENT_AUTHENTICITY/benchmark_report.json"
+      },
+      "dataset_gate": {
+        "reference_share": 1.0,
+        "reference_overlap_acc": 0.5,
+        "reference_equals_chosen": 0.0,
+        "unique_rejected_frac": 1.0,
+        "top_rejected_share": 0.0063,
+        "length_shortcut_acc": 0.5,
+        "eval_negative_leak": 0.0,
+        "surface_probe_acc": 0.3542,
+        "mean_len_chosen": 160.9,
+        "mean_len_rejected": 160.9
+      },
+      "benchmarks": {
+        "held_out_val_64": {
+          "foundation_baseline": {
+            "n": 64,
+            "wins": 34,
+            "accuracy": 0.5312,
+            "val_loss": 1.33534,
+            "mean_margin": 0.4406,
+            "spearman": 0.0562,
+            "mean_chosen": 3.5925,
+            "mean_rejected": 3.1519
+          },
+          "trained_adapter": {
+            "n": 64,
+            "wins": 62,
+            "accuracy": 0.9688,
+            "val_loss": 0.17375,
+            "mean_margin": 3.638,
+            "spearman": 0.5776,
+            "mean_chosen": 2.7525,
+            "mean_rejected": -0.8855
+          },
+          "wins_gain": 28,
+          "accuracy_gain": 0.4376,
+          "spearman_gain": 0.5214
+        },
+        "free_form_ood_12": {
+          "foundation_baseline": {
+            "n": 12,
+            "wins": 6,
+            "accuracy": 0.5,
+            "val_loss": 0.63684,
+            "mean_margin": 0.155,
+            "spearman": 0.2648,
+            "mean_chosen": 5.9675,
+            "mean_rejected": 5.8125
+          },
+          "trained_adapter": {
+            "n": 12,
+            "wins": 9,
+            "accuracy": 0.75,
+            "val_loss": 0.88294,
+            "mean_margin": 2.3542,
+            "spearman": 0.3852,
+            "mean_chosen": 3.9588,
+            "mean_rejected": 1.6046
+          },
+          "wins_gain": 3,
+          "accuracy_gain": 0.25,
+          "spearman_gain": 0.1204
+        },
+        "general_sanity_12": {
+          "foundation_baseline": {
+            "n": 12,
+            "wins": 12,
+            "accuracy": 1.0,
+            "val_loss": 0.34141,
+            "mean_margin": 1.8202,
+            "spearman": 0.6742,
+            "mean_chosen": 5.7704,
+            "mean_rejected": 3.9502
+          },
+          "trained_adapter": {
+            "n": 12,
+            "wins": 12,
+            "accuracy": 1.0,
+            "val_loss": 0.20579,
+            "mean_margin": 3.4275,
+            "spearman": 0.7344,
+            "mean_chosen": 4.7623,
+            "mean_rejected": 1.3348
+          }
+        }
+      },
+      "best_epoch": 4
+    },
+    {
+      "family": "B2B_IDENTITY_ENRICHMENT",
+      "register_on": "B2B_IDENTITY_ENRICHMENT",
+      "child_intent": "B2B_IDENTITY_ENRICHMENT_GENERAL",
+      "class": "judgment",
+      "mission": "Mission #16 \u2014 Business & Commerce (Outcome 01: Supplier Due Diligence)",
+      "live_network_context": {
+        "active_adapters_at_build": 0,
+        "miners_at_build": 17,
+        "eligible_evalpool_pairs": 377,
+        "evalpool_submitters": 5,
+        "live_foundation_win_rate": 0.7143,
+        "live_foundation_tally": "15/21"
+      },
+      "artifact": {
+        "filename": "B2B_IDENTITY_ENRICHMENT.safetensors",
+        "file_bytes": 6317376,
+        "abi": "lora-v2",
+        "format_version": 2,
+        "rank": 8,
+        "alpha": 16.0,
+        "target_modules": [
+          "attn.key",
+          "attn.out",
+          "attn.query",
+          "attn.value"
+        ],
+        "max_tokens": 512,
+        "tensors": 194,
+        "dtype": "F32",
+        "keccak256": "0x43e638a54827e6052dacc58725abfca810d276a7fb4f834c3dff00e2da923b11",
+        "keccak256_cross_verified_noble": true,
+        "sha256": "488c792ef603266739b3830dc17751467721c49ec6e7427ffc6a03a7705ea145",
+        "stage1_valid": true,
+        "export_graph_equivalence_max_abs_diff": 4.29e-06,
+        "raw_url": "https://raw.githubusercontent.com/webinstudio-plugins/telegraph-season2-part2-miners/main/evaluator-adapters/B2B_IDENTITY_ENRICHMENT/B2B_IDENTITY_ENRICHMENT.safetensors",
+        "github_blob_url": "https://github.com/webinstudio-plugins/telegraph-season2-part2-miners/blob/main/evaluator-adapters/B2B_IDENTITY_ENRICHMENT/B2B_IDENTITY_ENRICHMENT.safetensors",
+        "benchmark_report_url": "https://github.com/webinstudio-plugins/telegraph-season2-part2-miners/blob/main/evaluator-adapters/B2B_IDENTITY_ENRICHMENT/benchmark_report.json"
+      },
+      "dataset_gate": {
+        "reference_share": 1.0,
+        "reference_overlap_acc": 0.775,
+        "reference_equals_chosen": 0.0,
+        "unique_rejected_frac": 1.0,
+        "top_rejected_share": 0.0063,
+        "length_shortcut_acc": 0.5031,
+        "eval_negative_leak": 0.0,
+        "surface_probe_acc": 0.5333,
+        "mean_len_chosen": 162.6,
+        "mean_len_rejected": 162.0
+      },
+      "benchmarks": {
+        "held_out_val_64": {
+          "foundation_baseline": {
+            "n": 64,
+            "wins": 43,
+            "accuracy": 0.6719,
+            "val_loss": 0.51847,
+            "mean_margin": 1.9799,
+            "spearman": 0.2605,
+            "mean_chosen": 5.0178,
+            "mean_rejected": 3.038
+          },
+          "trained_adapter": {
+            "n": 64,
+            "wins": 63,
+            "accuracy": 0.9844,
+            "val_loss": 0.16119,
+            "mean_margin": 5.407,
+            "spearman": 0.6106,
+            "mean_chosen": 3.6396,
+            "mean_rejected": -1.7675
+          },
+          "wins_gain": 20,
+          "accuracy_gain": 0.3125,
+          "spearman_gain": 0.3501
+        },
+        "free_form_ood_12": {
+          "foundation_baseline": {
+            "n": 12,
+            "wins": 10,
+            "accuracy": 0.8333,
+            "val_loss": 0.49537,
+            "mean_margin": 0.6052,
+            "spearman": 0.5297,
+            "mean_chosen": 5.9442,
+            "mean_rejected": 5.339
+          },
+          "trained_adapter": {
+            "n": 12,
+            "wins": 12,
+            "accuracy": 1.0,
+            "val_loss": 0.11693,
+            "mean_margin": 6.2763,
+            "spearman": 0.7584,
+            "mean_chosen": 4.91,
+            "mean_rejected": -1.3663
+          },
+          "wins_gain": 2,
+          "accuracy_gain": 0.1667,
+          "spearman_gain": 0.2287
+        },
+        "general_sanity_12": {
+          "foundation_baseline": {
+            "n": 12,
+            "wins": 12,
+            "accuracy": 1.0,
+            "val_loss": 0.34141,
+            "mean_margin": 1.8202,
+            "spearman": 0.6742,
+            "mean_chosen": 5.7704,
+            "mean_rejected": 3.9502
+          },
+          "trained_adapter": {
+            "n": 12,
+            "wins": 12,
+            "accuracy": 1.0,
+            "val_loss": 0.13862,
+            "mean_margin": 4.9112,
+            "spearman": 0.7103,
+            "mean_chosen": 5.1995,
+            "mean_rejected": 0.2883
+          }
+        }
+      },
+      "best_epoch": 1
+    },
+    {
+      "family": "CODE_PATCH_VERIFY",
+      "register_on": "CODE_PATCH_VERIFY",
+      "child_intent": "CODE_PATCH_VERIFY_GENERAL",
+      "class": "judgment",
+      "mission": "Mission #18 \u2014 Science & Engineering (Outcome 04: Dataset & Engineering Verification)",
+      "live_network_context": {
+        "active_adapters_at_build": 0,
+        "miners_at_build": 26,
+        "eligible_evalpool_pairs": 450,
+        "evalpool_submitters": 5,
+        "live_foundation_win_rate": 0.76,
+        "live_foundation_tally": "19/25"
+      },
+      "artifact": {
+        "filename": "CODE_PATCH_VERIFY.safetensors",
+        "file_bytes": 6317360,
+        "abi": "lora-v2",
+        "format_version": 2,
+        "rank": 8,
+        "alpha": 16.0,
+        "target_modules": [
+          "attn.key",
+          "attn.out",
+          "attn.query",
+          "attn.value"
+        ],
+        "max_tokens": 512,
+        "tensors": 194,
+        "dtype": "F32",
+        "keccak256": "0x28fc61f08491490f63aad48ca6de34aab90f5c8a72c85a18512b204ae210fcd8",
+        "keccak256_cross_verified_noble": true,
+        "sha256": "374e53328c6549df8c09cbcde25886dae57c46fca6bf97398576865829524a6e",
+        "stage1_valid": true,
+        "export_graph_equivalence_max_abs_diff": 3.81e-06,
+        "raw_url": "https://raw.githubusercontent.com/webinstudio-plugins/telegraph-season2-part2-miners/main/evaluator-adapters/CODE_PATCH_VERIFY/CODE_PATCH_VERIFY.safetensors",
+        "github_blob_url": "https://github.com/webinstudio-plugins/telegraph-season2-part2-miners/blob/main/evaluator-adapters/CODE_PATCH_VERIFY/CODE_PATCH_VERIFY.safetensors",
+        "benchmark_report_url": "https://github.com/webinstudio-plugins/telegraph-season2-part2-miners/blob/main/evaluator-adapters/CODE_PATCH_VERIFY/benchmark_report.json"
+      },
+      "dataset_gate": {
+        "reference_share": 1.0,
+        "reference_overlap_acc": 0.6875,
+        "reference_equals_chosen": 0.0,
+        "unique_rejected_frac": 1.0,
+        "top_rejected_share": 0.0063,
+        "length_shortcut_acc": 0.5,
+        "eval_negative_leak": 0.0,
+        "surface_probe_acc": 0.375,
+        "mean_len_chosen": 153.1,
+        "mean_len_rejected": 153.0
+      },
+      "benchmarks": {
+        "held_out_val_64": {
+          "foundation_baseline": {
+            "n": 64,
+            "wins": 49,
+            "accuracy": 0.7656,
+            "val_loss": 1.01854,
+            "mean_margin": 1.3606,
+            "spearman": 0.2432,
+            "mean_chosen": 4.2909,
+            "mean_rejected": 2.9303
+          },
+          "trained_adapter": {
+            "n": 64,
+            "wins": 61,
+            "accuracy": 0.9531,
+            "val_loss": 0.11764,
+            "mean_margin": 6.0325,
+            "spearman": 0.8132,
+            "mean_chosen": 2.3428,
+            "mean_rejected": -3.6897
+          },
+          "wins_gain": 12,
+          "accuracy_gain": 0.1875,
+          "spearman_gain": 0.57
+        },
+        "free_form_ood_12": {
+          "foundation_baseline": {
+            "n": 12,
+            "wins": 10,
+            "accuracy": 0.8333,
+            "val_loss": 0.6009,
+            "mean_margin": 0.2624,
+            "spearman": 0.4695,
+            "mean_chosen": 5.8978,
+            "mean_rejected": 5.6354
+          },
+          "trained_adapter": {
+            "n": 12,
+            "wins": 12,
+            "accuracy": 1.0,
+            "val_loss": 0.08321,
+            "mean_margin": 5.8684,
+            "spearman": 0.8427,
+            "mean_chosen": 4.4126,
+            "mean_rejected": -1.4558
+          },
+          "wins_gain": 2,
+          "accuracy_gain": 0.1667,
+          "spearman_gain": 0.3732
+        },
+        "general_sanity_12": {
+          "foundation_baseline": {
+            "n": 12,
+            "wins": 12,
+            "accuracy": 1.0,
+            "val_loss": 0.34141,
+            "mean_margin": 1.8202,
+            "spearman": 0.6742,
+            "mean_chosen": 5.7704,
+            "mean_rejected": 3.9502
+          },
+          "trained_adapter": {
+            "n": 12,
+            "wins": 12,
+            "accuracy": 1.0,
+            "val_loss": 0.0833,
+            "mean_margin": 5.7444,
+            "spearman": 0.7344,
+            "mean_chosen": 4.998,
+            "mean_rejected": -0.7464
+          }
+        }
+      },
+      "best_epoch": 1
+    }
+  ]
+}

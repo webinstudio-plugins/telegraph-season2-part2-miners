@@ -1,0 +1,186 @@
+{
+  "intent": "B2B_IDENTITY_ENRICHMENT",
+  "child_intent": "B2B_IDENTITY_ENRICHMENT_GENERAL",
+  "class": "judgment",
+  "best_epoch": 1,
+  "total_seconds": 440.1,
+  "foundation_record": {
+    "base_model": "c:\\Users\\user\\Desktop\\work\\\uc218\uc775\uc2e4\ud589_202612\\telegraph-season2-part2\\evaluator-adapters\\foundation\\training-base",
+    "foundation_identity": "ec915083f2861de46875bfafee1a9c93070d81d71a91cb22689a4adb4705b726",
+    "upstream_model": "lytang/MiniCheck-DeBERTa-v3-Large",
+    "upstream_revision": "2f2d01a54fa022a7ffadb76260e1ea8bc88c82bb",
+    "base_model_sha256": "49bca68b9a2988f5ded2fe43407460d1c0e97b42b902ead7d2b699841b84b891",
+    "base_config_sha256": "5116f3a0490b00a695ef87f14eb7c33a38ae8970115e5fcdab226c29ebf0512d",
+    "tokenizer_sha256": "8bfb874b90f3b3ea9481289bf351eef77462f0935f526ea107f53789708cc5d4"
+  },
+  "dataset_gate": {
+    "ok": true,
+    "n": 160,
+    "warnings": [],
+    "metrics": {
+      "reference_share": 1.0,
+      "reference_overlap_acc": 0.775,
+      "reference_equals_chosen": 0.0,
+      "unique_rejected_frac": 1.0,
+      "top_rejected_share": 0.0063,
+      "length_shortcut_acc": 0.5031,
+      "eval_negative_leak": 0.0,
+      "surface_probe_acc": 0.5333,
+      "mean_len_chosen": 162.6,
+      "mean_len_rejected": 162.0
+    },
+    "failures": []
+  },
+  "baseline_foundation": {
+    "val": {
+      "n": 64,
+      "wins": 43,
+      "accuracy": 0.6719,
+      "val_loss": 0.51847,
+      "mean_margin": 1.9799,
+      "spearman": 0.2605,
+      "mean_chosen": 5.0178,
+      "mean_rejected": 3.038
+    },
+    "ood": {
+      "n": 12,
+      "wins": 10,
+      "accuracy": 0.8333,
+      "val_loss": 0.49537,
+      "mean_margin": 0.6052,
+      "spearman": 0.5297,
+      "mean_chosen": 5.9442,
+      "mean_rejected": 5.339
+    },
+    "general_sanity": {
+      "n": 12,
+      "wins": 12,
+      "accuracy": 1.0,
+      "val_loss": 0.34141,
+      "mean_margin": 1.8202,
+      "spearman": 0.6742,
+      "mean_chosen": 5.7704,
+      "mean_rejected": 3.9502
+    }
+  },
+  "trained_adapter": {
+    "val": {
+      "n": 64,
+      "wins": 63,
+      "accuracy": 0.9844,
+      "val_loss": 0.16119,
+      "mean_margin": 5.407,
+      "spearman": 0.6106,
+      "mean_chosen": 3.6396,
+      "mean_rejected": -1.7675
+    },
+    "ood": {
+      "n": 12,
+      "wins": 12,
+      "accuracy": 1.0,
+      "val_loss": 0.11693,
+      "mean_margin": 6.2763,
+      "spearman": 0.7584,
+      "mean_chosen": 4.91,
+      "mean_rejected": -1.3663
+    },
+    "general_sanity": {
+      "n": 12,
+      "wins": 12,
+      "accuracy": 1.0,
+      "val_loss": 0.13862,
+      "mean_margin": 4.9112,
+      "spearman": 0.7103,
+      "mean_chosen": 5.1995,
+      "mean_rejected": 0.2883
+    }
+  },
+  "deltas": {
+    "val_accuracy_gain": 0.3125,
+    "val_wins_gain": 20,
+    "val_spearman_gain": 0.3501,
+    "val_margin_gain": 3.4271,
+    "ood_accuracy_gain": 0.1667,
+    "ood_wins_gain": 2,
+    "ood_spearman_gain": 0.2287
+  },
+  "package_validation": {
+    "stage1_valid": true,
+    "intent": "B2B_IDENTITY_ENRICHMENT",
+    "class": "judgment",
+    "abi": "lora-v2",
+    "format_version": 2,
+    "foundation_hash": "ec915083f2861de46875bfafee1a9c93070d81d71a91cb22689a4adb4705b726",
+    "foundation_version": "minicheck-deberta-v3-large",
+    "tokenizer_hash": "8bfb874b90f3b3ea9481289bf351eef77462f0935f526ea107f53789708cc5d4",
+    "rank": 8,
+    "alpha": 16.0,
+    "target_modules": [
+      "attn.key",
+      "attn.out",
+      "attn.query",
+      "attn.value"
+    ],
+    "max_tokens": 512,
+    "tensors": 194,
+    "delta_bytes": 6299656,
+    "file_bytes": 6317376,
+    "sha256": "488c792ef603266739b3830dc17751467721c49ec6e7427ffc6a03a7705ea145",
+    "keccak256": "0x43e638a54827e6052dacc58725abfca810d276a7fb4f834c3dff00e2da923b11",
+    "training": {
+      "family": "B2B_IDENTITY_ENRICHMENT",
+      "trainer": "telegraph-s2p2-minicheck-lora-v2",
+      "backbone": "lytang/MiniCheck-DeBERTa-v3-Large",
+      "backbone_version": "full-ft-ref-v4-seed1",
+      "children": [
+        {
+          "intent": "B2B_IDENTITY_ENRICHMENT_GENERAL",
+          "dataset_version": "s2p2-v2-heldout",
+          "pairs": 236,
+          "accuracy": 0.9844,
+          "spearman": 0.6106,
+          "held_out": true
+        }
+      ]
+    },
+    "keccak256_cross_verified_noble": true,
+    "export_graph_equivalence_max_abs_diff": 4.29e-06
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "seconds": 365.1,
+      "train_bt_loss": 0.62981,
+      "val": {
+        "n": 64,
+        "wins": 63,
+        "accuracy": 0.9844,
+        "val_loss": 0.16119,
+        "mean_margin": 5.407,
+        "spearman": 0.6106,
+        "mean_chosen": 3.6396,
+        "mean_rejected": -1.7675
+      },
+      "ood": {
+        "n": 12,
+        "wins": 12,
+        "accuracy": 1.0,
+        "val_loss": 0.11693,
+        "mean_margin": 6.2763,
+        "spearman": 0.7584,
+        "mean_chosen": 4.91,
+        "mean_rejected": -1.3663
+      },
+      "general_sanity": {
+        "n": 12,
+        "wins": 12,
+        "accuracy": 1.0,
+        "val_loss": 0.13862,
+        "mean_margin": 4.9112,
+        "spearman": 0.7103,
+        "mean_chosen": 5.1995,
+        "mean_rejected": 0.2883
+      }
+    }
+  ]
+}
