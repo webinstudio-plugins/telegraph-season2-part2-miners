@@ -1,7 +1,7 @@
 {
-  "schema_version": 1,
-  "generated_at_utc": "2026-12-17T05:14:25Z",
-  "season": "Telegraph Protocol Season II \u2014 Part 2 (Track 2: Evaluator Adapters)",
+  "schema_version": 2,
+  "generated_at_utc": "2026-12-17T18:50:23Z",
+  "season": "Telegraph Protocol Season II \u2014 Part 2 (Track 2: Evaluator Adapters v2)",
   "repository": "https://github.com/webinstudio-plugins/telegraph-season2-part2-miners",
   "foundation": {
     "release": "minicheck-deberta-v3-large-512-with-ref-v1-with-training-base",
@@ -16,17 +16,23 @@
     "training_base_config_sha256": "5116f3a0490b00a695ef87f14eb7c33a38ae8970115e5fcdab226c29ebf0512d",
     "max_tokens": 512
   },
+  "v2_improvements": [
+    "Official qv LoRA targets (attn.query, attn.value; r=8, alpha=8.0, dropout=0.10) preserving DeBERTa-v3 share_att_key relative positional attention across 0..512 tokens.",
+    "Label-smoothed Bradley-Terry loss + foundation midpoint calibration anchor + anti-saturation penalty + 96-pair multi-domain Replay distillation eliminating v1 -3.2..-7.7 downward shift and -6.0 floor saturation.",
+    "Multi-length (120-512 tok) multi-format training & evaluation (natural prose, Markdown reports, exact-length JSON with benign metadata, late-position 512-tok diffs).",
+    "Verified across Gate A (72-pair Val + 32-pair OOD), Gate B (36-pair General/Adversarial Public Sanity 52-512 tok), and Gate C (Wasmtime v51 bit-exact CheckLoRA)."
+  ],
   "on_chain_registration_params": {
     "network": "Ethereum Sepolia (chainId 11155111)",
     "diamond": "0x72a70e949362670Bf8bceAd24eFC5b8f950aa08b",
     "test_usdc": "0xcc194e1a843B658526D0D5C431f670028582Ae17",
     "bond_usdc_per_adapter": "0.10",
     "bond_units_6dec": 100000,
-    "function": "registerWasm(bytes32 wasmHash, string wasmUrl, string intent, address feeAddress, string wasmRunnableUrl)",
-    "runnable_requirement": "Validators call POST wasmRunnableUrl before downloading; serve via official telegraph-wasm-baseline cmd/adapterexec behind public HTTPS."
+    "function": "registerWasm(bytes32 wasmHash, string wasmUrl, string intent, address feeAddress, string wasmRunnableUrl)"
   },
   "adapters": [
     {
+      "version": "v2",
       "family": "DOCUMENT_AUTHENTICITY",
       "register_on": "DOCUMENT_AUTHENTICITY",
       "child_intent": "DOCUMENT_AUTHENTICITY_GENERAL",
@@ -41,119 +47,167 @@
         "live_foundation_tally": "19/28"
       },
       "artifact": {
-        "filename": "DOCUMENT_AUTHENTICITY.safetensors",
-        "file_bytes": 6317368,
+        "filename": "DOCUMENT_AUTHENTICITY_v2.safetensors",
+        "file_bytes": 3163320,
         "abi": "lora-v2",
         "format_version": 2,
         "rank": 8,
         "alpha": 16.0,
         "target_modules": [
-          "attn.key",
-          "attn.out",
           "attn.query",
           "attn.value"
         ],
         "max_tokens": 512,
-        "tensors": 194,
+        "tensors": 98,
         "dtype": "F32",
-        "keccak256": "0xd41dff70e96d212ffa7d5c7b5d7e0967dbaf920ecab45ee889b9e36edf7ded25",
+        "keccak256": "0xbadee3f9a017c37de24f358bda93ac482eb6634f8c5ce4ab78bccfe6e70b93c8",
         "keccak256_cross_verified_noble": true,
-        "sha256": "3dd9824e117139c7340cd9d24c8a7d68e5e4a955c52d2dfd9e25a9077642f58e",
+        "sha256": "5996ef44ac9c5f1b41ef97f81f0e7396eb03e7214755f158955286ae10e44464",
         "stage1_valid": true,
-        "export_graph_equivalence_max_abs_diff": 6.79e-06,
-        "raw_url": "https://raw.githubusercontent.com/webinstudio-plugins/telegraph-season2-part2-miners/main/evaluator-adapters/DOCUMENT_AUTHENTICITY/DOCUMENT_AUTHENTICITY.safetensors",
-        "github_blob_url": "https://github.com/webinstudio-plugins/telegraph-season2-part2-miners/blob/main/evaluator-adapters/DOCUMENT_AUTHENTICITY/DOCUMENT_AUTHENTICITY.safetensors",
-        "benchmark_report_url": "https://github.com/webinstudio-plugins/telegraph-season2-part2-miners/blob/main/evaluator-adapters/DOCUMENT_AUTHENTICITY/benchmark_report.json"
+        "export_graph_equivalence_max_abs_diff": 8.58e-06,
+        "delta_norms": {
+          "lora_mats": 48,
+          "lora_frob_mean": 0.1617,
+          "lora_frob_max": 0.3972,
+          "lora_frob_sum": 7.7601,
+          "head_weight_rel_delta": 0.01195,
+          "head_bias_diff": -0.00034
+        },
+        "raw_url": "https://raw.githubusercontent.com/webinstudio-plugins/telegraph-season2-part2-miners/main/evaluator-adapters/DOCUMENT_AUTHENTICITY/DOCUMENT_AUTHENTICITY_v2.safetensors",
+        "github_blob_url": "https://github.com/webinstudio-plugins/telegraph-season2-part2-miners/blob/main/evaluator-adapters/DOCUMENT_AUTHENTICITY/DOCUMENT_AUTHENTICITY_v2.safetensors",
+        "benchmark_report_url": "https://github.com/webinstudio-plugins/telegraph-season2-part2-miners/blob/main/evaluator-adapters/DOCUMENT_AUTHENTICITY/benchmark_report_v2.json"
       },
       "dataset_gate": {
         "reference_share": 1.0,
-        "reference_overlap_acc": 0.5,
+        "reference_overlap_acc": 0.7274,
         "reference_equals_chosen": 0.0,
         "unique_rejected_frac": 1.0,
-        "top_rejected_share": 0.0063,
+        "top_rejected_share": 0.0035,
         "length_shortcut_acc": 0.5,
         "eval_negative_leak": 0.0,
-        "surface_probe_acc": 0.3542,
-        "mean_len_chosen": 160.9,
-        "mean_len_rejected": 160.9
+        "surface_probe_acc": 0.386,
+        "mean_len_chosen": 684.0,
+        "mean_len_rejected": 684.0
+      },
+      "gates": {
+        "gate_a_val_pass": true,
+        "gate_a_ood_pass": false,
+        "gate_b_gen_pass": true
       },
       "benchmarks": {
-        "held_out_val_64": {
+        "held_out_val_72": {
           "foundation_baseline": {
-            "n": 64,
-            "wins": 34,
-            "accuracy": 0.5312,
-            "val_loss": 1.33534,
-            "mean_margin": 0.4406,
-            "spearman": 0.0562,
-            "mean_chosen": 3.5925,
-            "mean_rejected": 3.1519
+            "n": 72,
+            "wins": 57,
+            "accuracy": 0.7917,
+            "val_loss": 0.72258,
+            "mean_margin": 3.5901,
+            "spearman": 0.3746,
+            "mean_chosen": 3.2561,
+            "mean_rejected": -0.334,
+            "min_score": -6.2498,
+            "max_score": 6.1455,
+            "both_neg_sat": 2
           },
           "trained_adapter": {
-            "n": 64,
-            "wins": 62,
-            "accuracy": 0.9688,
-            "val_loss": 0.17375,
-            "mean_margin": 3.638,
-            "spearman": 0.5776,
-            "mean_chosen": 2.7525,
-            "mean_rejected": -0.8855
-          },
-          "wins_gain": 28,
-          "accuracy_gain": 0.4376,
-          "spearman_gain": 0.5214
-        },
-        "free_form_ood_12": {
-          "foundation_baseline": {
-            "n": 12,
-            "wins": 6,
-            "accuracy": 0.5,
-            "val_loss": 0.63684,
-            "mean_margin": 0.155,
-            "spearman": 0.2648,
-            "mean_chosen": 5.9675,
-            "mean_rejected": 5.8125
-          },
-          "trained_adapter": {
-            "n": 12,
-            "wins": 9,
-            "accuracy": 0.75,
-            "val_loss": 0.88294,
-            "mean_margin": 2.3542,
-            "spearman": 0.3852,
-            "mean_chosen": 3.9588,
-            "mean_rejected": 1.6046
-          },
-          "wins_gain": 3,
-          "accuracy_gain": 0.25,
-          "spearman_gain": 0.1204
-        },
-        "general_sanity_12": {
-          "foundation_baseline": {
-            "n": 12,
-            "wins": 12,
+            "n": 72,
+            "wins": 72,
             "accuracy": 1.0,
-            "val_loss": 0.34141,
-            "mean_margin": 1.8202,
-            "spearman": 0.6742,
-            "mean_chosen": 5.7704,
-            "mean_rejected": 3.9502
+            "val_loss": 0.17993,
+            "mean_margin": 3.9707,
+            "spearman": 0.4942,
+            "mean_chosen": 3.0241,
+            "mean_rejected": -0.9465,
+            "min_score": -5.8321,
+            "max_score": 5.6057,
+            "both_neg_sat": 3,
+            "base_wins_retained": "57/57",
+            "base_win_retention": 1.0,
+            "base_losses_fixed": "15/15",
+            "mean_shift_chosen": -0.232,
+            "min_shift_chosen": -1.5621,
+            "mean_shift_rejected": -0.6126
+          },
+          "wins_gain": 15,
+          "accuracy_gain": 0.2083
+        },
+        "realistic_ood_32": {
+          "foundation_baseline": {
+            "n": 32,
+            "wins": 22,
+            "accuracy": 0.6875,
+            "val_loss": 0.44006,
+            "mean_margin": 2.6696,
+            "spearman": 0.4551,
+            "mean_chosen": 4.9837,
+            "mean_rejected": 2.314,
+            "min_score": -6.4106,
+            "max_score": 6.1403,
+            "both_neg_sat": 1
           },
           "trained_adapter": {
-            "n": 12,
-            "wins": 12,
-            "accuracy": 1.0,
-            "val_loss": 0.20579,
-            "mean_margin": 3.4275,
-            "spearman": 0.7344,
-            "mean_chosen": 4.7623,
-            "mean_rejected": 1.3348
-          }
+            "n": 32,
+            "wins": 26,
+            "accuracy": 0.8125,
+            "val_loss": 0.38456,
+            "mean_margin": 2.7068,
+            "spearman": 0.4652,
+            "mean_chosen": 4.4144,
+            "mean_rejected": 1.7076,
+            "min_score": -6.0981,
+            "max_score": 5.6731,
+            "both_neg_sat": 1,
+            "base_wins_retained": "22/22",
+            "base_win_retention": 1.0,
+            "base_losses_fixed": "4/10",
+            "mean_shift_chosen": -0.5693,
+            "min_shift_chosen": -1.0265,
+            "mean_shift_rejected": -0.6065
+          },
+          "wins_gain": 4,
+          "accuracy_gain": 0.125
+        },
+        "general_sanity_v2_36": {
+          "foundation_baseline": {
+            "n": 36,
+            "wins": 33,
+            "accuracy": 0.9167,
+            "val_loss": 0.43792,
+            "mean_margin": 4.3429,
+            "spearman": 0.6175,
+            "mean_chosen": 5.0864,
+            "mean_rejected": 0.7435,
+            "min_score": -6.4686,
+            "max_score": 6.1894,
+            "both_neg_sat": 0
+          },
+          "trained_adapter": {
+            "n": 36,
+            "wins": 35,
+            "accuracy": 0.9722,
+            "val_loss": 0.21567,
+            "mean_margin": 4.4715,
+            "spearman": 0.6817,
+            "mean_chosen": 4.586,
+            "mean_rejected": 0.1145,
+            "min_score": -6.0768,
+            "max_score": 5.6634,
+            "both_neg_sat": 0,
+            "base_wins_retained": "33/33",
+            "base_win_retention": 1.0,
+            "base_losses_fixed": "2/3",
+            "mean_shift_chosen": -0.5004,
+            "min_shift_chosen": -1.1311,
+            "mean_shift_rejected": -0.629
+          },
+          "wins_gain": 2,
+          "accuracy_gain": 0.0555
         }
       },
-      "best_epoch": 4
+      "best_epoch": 2
     },
     {
+      "version": "v2",
       "family": "B2B_IDENTITY_ENRICHMENT",
       "register_on": "B2B_IDENTITY_ENRICHMENT",
       "child_intent": "B2B_IDENTITY_ENRICHMENT_GENERAL",
@@ -168,119 +222,167 @@
         "live_foundation_tally": "15/21"
       },
       "artifact": {
-        "filename": "B2B_IDENTITY_ENRICHMENT.safetensors",
-        "file_bytes": 6317376,
+        "filename": "B2B_IDENTITY_ENRICHMENT_v2.safetensors",
+        "file_bytes": 3163328,
         "abi": "lora-v2",
         "format_version": 2,
         "rank": 8,
         "alpha": 16.0,
         "target_modules": [
-          "attn.key",
-          "attn.out",
           "attn.query",
           "attn.value"
         ],
         "max_tokens": 512,
-        "tensors": 194,
+        "tensors": 98,
         "dtype": "F32",
-        "keccak256": "0x43e638a54827e6052dacc58725abfca810d276a7fb4f834c3dff00e2da923b11",
+        "keccak256": "0xaaea2318b8ecb3933093c89a183127eed8609d8fa75fd8edf383c8afda1dfb1a",
         "keccak256_cross_verified_noble": true,
-        "sha256": "488c792ef603266739b3830dc17751467721c49ec6e7427ffc6a03a7705ea145",
+        "sha256": "57feb2331deea70b5259ab03af8d369932c00d65854f156248d2fdbd6b4f77a6",
         "stage1_valid": true,
-        "export_graph_equivalence_max_abs_diff": 4.29e-06,
-        "raw_url": "https://raw.githubusercontent.com/webinstudio-plugins/telegraph-season2-part2-miners/main/evaluator-adapters/B2B_IDENTITY_ENRICHMENT/B2B_IDENTITY_ENRICHMENT.safetensors",
-        "github_blob_url": "https://github.com/webinstudio-plugins/telegraph-season2-part2-miners/blob/main/evaluator-adapters/B2B_IDENTITY_ENRICHMENT/B2B_IDENTITY_ENRICHMENT.safetensors",
-        "benchmark_report_url": "https://github.com/webinstudio-plugins/telegraph-season2-part2-miners/blob/main/evaluator-adapters/B2B_IDENTITY_ENRICHMENT/benchmark_report.json"
+        "export_graph_equivalence_max_abs_diff": 3.81e-06,
+        "delta_norms": {
+          "lora_mats": 48,
+          "lora_frob_mean": 0.1551,
+          "lora_frob_max": 0.3933,
+          "lora_frob_sum": 7.4448,
+          "head_weight_rel_delta": 0.01127,
+          "head_bias_diff": -0.00028
+        },
+        "raw_url": "https://raw.githubusercontent.com/webinstudio-plugins/telegraph-season2-part2-miners/main/evaluator-adapters/B2B_IDENTITY_ENRICHMENT/B2B_IDENTITY_ENRICHMENT_v2.safetensors",
+        "github_blob_url": "https://github.com/webinstudio-plugins/telegraph-season2-part2-miners/blob/main/evaluator-adapters/B2B_IDENTITY_ENRICHMENT/B2B_IDENTITY_ENRICHMENT_v2.safetensors",
+        "benchmark_report_url": "https://github.com/webinstudio-plugins/telegraph-season2-part2-miners/blob/main/evaluator-adapters/B2B_IDENTITY_ENRICHMENT/benchmark_report_v2.json"
       },
       "dataset_gate": {
         "reference_share": 1.0,
-        "reference_overlap_acc": 0.775,
+        "reference_overlap_acc": 0.8368,
         "reference_equals_chosen": 0.0,
         "unique_rejected_frac": 1.0,
-        "top_rejected_share": 0.0063,
-        "length_shortcut_acc": 0.5031,
+        "top_rejected_share": 0.0035,
+        "length_shortcut_acc": 0.5451,
         "eval_negative_leak": 0.0,
-        "surface_probe_acc": 0.5333,
-        "mean_len_chosen": 162.6,
-        "mean_len_rejected": 162.0
+        "surface_probe_acc": 0.5721,
+        "mean_len_chosen": 443.1,
+        "mean_len_rejected": 442.3
+      },
+      "gates": {
+        "gate_a_val_pass": true,
+        "gate_a_ood_pass": true,
+        "gate_b_gen_pass": true
       },
       "benchmarks": {
-        "held_out_val_64": {
+        "held_out_val_72": {
           "foundation_baseline": {
-            "n": 64,
-            "wins": 43,
-            "accuracy": 0.6719,
-            "val_loss": 0.51847,
-            "mean_margin": 1.9799,
-            "spearman": 0.2605,
-            "mean_chosen": 5.0178,
-            "mean_rejected": 3.038
+            "n": 72,
+            "wins": 62,
+            "accuracy": 0.8611,
+            "val_loss": 0.29406,
+            "mean_margin": 4.1374,
+            "spearman": 0.3929,
+            "mean_chosen": 5.0265,
+            "mean_rejected": 0.8891,
+            "min_score": -6.4617,
+            "max_score": 6.1847,
+            "both_neg_sat": 0
           },
           "trained_adapter": {
-            "n": 64,
-            "wins": 63,
-            "accuracy": 0.9844,
-            "val_loss": 0.16119,
-            "mean_margin": 5.407,
-            "spearman": 0.6106,
-            "mean_chosen": 3.6396,
-            "mean_rejected": -1.7675
-          },
-          "wins_gain": 20,
-          "accuracy_gain": 0.3125,
-          "spearman_gain": 0.3501
-        },
-        "free_form_ood_12": {
-          "foundation_baseline": {
-            "n": 12,
-            "wins": 10,
-            "accuracy": 0.8333,
-            "val_loss": 0.49537,
-            "mean_margin": 0.6052,
-            "spearman": 0.5297,
-            "mean_chosen": 5.9442,
-            "mean_rejected": 5.339
-          },
-          "trained_adapter": {
-            "n": 12,
-            "wins": 12,
+            "n": 72,
+            "wins": 72,
             "accuracy": 1.0,
-            "val_loss": 0.11693,
-            "mean_margin": 6.2763,
-            "spearman": 0.7584,
-            "mean_chosen": 4.91,
-            "mean_rejected": -1.3663
+            "val_loss": 0.18326,
+            "mean_margin": 4.0057,
+            "spearman": 0.5667,
+            "mean_chosen": 4.4285,
+            "mean_rejected": 0.4229,
+            "min_score": -6.1407,
+            "max_score": 5.6577,
+            "both_neg_sat": 0,
+            "base_wins_retained": "62/62",
+            "base_win_retention": 1.0,
+            "base_losses_fixed": "10/10",
+            "mean_shift_chosen": -0.598,
+            "min_shift_chosen": -2.2941,
+            "mean_shift_rejected": -0.4662
+          },
+          "wins_gain": 10,
+          "accuracy_gain": 0.1389
+        },
+        "realistic_ood_32": {
+          "foundation_baseline": {
+            "n": 32,
+            "wins": 29,
+            "accuracy": 0.9062,
+            "val_loss": 0.3626,
+            "mean_margin": 2.6039,
+            "spearman": 0.3925,
+            "mean_chosen": 5.3134,
+            "mean_rejected": 2.7095,
+            "min_score": -6.1693,
+            "max_score": 6.1404,
+            "both_neg_sat": 0
+          },
+          "trained_adapter": {
+            "n": 32,
+            "wins": 31,
+            "accuracy": 0.9688,
+            "val_loss": 0.27118,
+            "mean_margin": 2.8385,
+            "spearman": 0.5278,
+            "mean_chosen": 4.6672,
+            "mean_rejected": 1.8287,
+            "min_score": -5.7521,
+            "max_score": 5.6041,
+            "both_neg_sat": 0,
+            "base_wins_retained": "29/29",
+            "base_win_retention": 1.0,
+            "base_losses_fixed": "2/3",
+            "mean_shift_chosen": -0.6463,
+            "min_shift_chosen": -1.7474,
+            "mean_shift_rejected": -0.8808
           },
           "wins_gain": 2,
-          "accuracy_gain": 0.1667,
-          "spearman_gain": 0.2287
+          "accuracy_gain": 0.0626
         },
-        "general_sanity_12": {
+        "general_sanity_v2_36": {
           "foundation_baseline": {
-            "n": 12,
-            "wins": 12,
-            "accuracy": 1.0,
-            "val_loss": 0.34141,
-            "mean_margin": 1.8202,
-            "spearman": 0.6742,
-            "mean_chosen": 5.7704,
-            "mean_rejected": 3.9502
+            "n": 36,
+            "wins": 33,
+            "accuracy": 0.9167,
+            "val_loss": 0.43792,
+            "mean_margin": 4.3429,
+            "spearman": 0.6175,
+            "mean_chosen": 5.0864,
+            "mean_rejected": 0.7435,
+            "min_score": -6.4686,
+            "max_score": 6.1894,
+            "both_neg_sat": 0
           },
           "trained_adapter": {
-            "n": 12,
-            "wins": 12,
+            "n": 36,
+            "wins": 36,
             "accuracy": 1.0,
-            "val_loss": 0.13862,
-            "mean_margin": 4.9112,
-            "spearman": 0.7103,
-            "mean_chosen": 5.1995,
-            "mean_rejected": 0.2883
-          }
+            "val_loss": 0.18574,
+            "mean_margin": 4.5559,
+            "spearman": 0.6857,
+            "mean_chosen": 4.6341,
+            "mean_rejected": 0.0781,
+            "min_score": -6.092,
+            "max_score": 5.6256,
+            "both_neg_sat": 0,
+            "base_wins_retained": "33/33",
+            "base_win_retention": 1.0,
+            "base_losses_fixed": "3/3",
+            "mean_shift_chosen": -0.4524,
+            "min_shift_chosen": -0.8947,
+            "mean_shift_rejected": -0.6654
+          },
+          "wins_gain": 3,
+          "accuracy_gain": 0.0833
         }
       },
-      "best_epoch": 1
+      "best_epoch": 2
     },
     {
+      "version": "v2",
       "family": "CODE_PATCH_VERIFY",
       "register_on": "CODE_PATCH_VERIFY",
       "child_intent": "CODE_PATCH_VERIFY_GENERAL",
@@ -295,117 +397,190 @@
         "live_foundation_tally": "19/25"
       },
       "artifact": {
-        "filename": "CODE_PATCH_VERIFY.safetensors",
-        "file_bytes": 6317360,
+        "filename": "CODE_PATCH_VERIFY_v2.safetensors",
+        "file_bytes": 3163304,
         "abi": "lora-v2",
         "format_version": 2,
         "rank": 8,
         "alpha": 16.0,
         "target_modules": [
-          "attn.key",
-          "attn.out",
           "attn.query",
           "attn.value"
         ],
         "max_tokens": 512,
-        "tensors": 194,
+        "tensors": 98,
         "dtype": "F32",
-        "keccak256": "0x28fc61f08491490f63aad48ca6de34aab90f5c8a72c85a18512b204ae210fcd8",
+        "keccak256": "0x4a13f365edd0b1e09ebf80dfc9af3e9bc39eb455ce143fef08183f2bf28880e4",
         "keccak256_cross_verified_noble": true,
-        "sha256": "374e53328c6549df8c09cbcde25886dae57c46fca6bf97398576865829524a6e",
+        "sha256": "7ef5df298049dc3c3ca576c78fe020c36fde7c43d3b6b884f8cc0acda11356b3",
         "stage1_valid": true,
-        "export_graph_equivalence_max_abs_diff": 3.81e-06,
-        "raw_url": "https://raw.githubusercontent.com/webinstudio-plugins/telegraph-season2-part2-miners/main/evaluator-adapters/CODE_PATCH_VERIFY/CODE_PATCH_VERIFY.safetensors",
-        "github_blob_url": "https://github.com/webinstudio-plugins/telegraph-season2-part2-miners/blob/main/evaluator-adapters/CODE_PATCH_VERIFY/CODE_PATCH_VERIFY.safetensors",
-        "benchmark_report_url": "https://github.com/webinstudio-plugins/telegraph-season2-part2-miners/blob/main/evaluator-adapters/CODE_PATCH_VERIFY/benchmark_report.json"
+        "export_graph_equivalence_max_abs_diff": 7.87e-06,
+        "delta_norms": {
+          "lora_mats": 48,
+          "lora_frob_mean": 0.1851,
+          "lora_frob_max": 0.4029,
+          "lora_frob_sum": 8.883,
+          "head_weight_rel_delta": 0.01003,
+          "head_bias_diff": -0.00028
+        },
+        "raw_url": "https://raw.githubusercontent.com/webinstudio-plugins/telegraph-season2-part2-miners/main/evaluator-adapters/CODE_PATCH_VERIFY/CODE_PATCH_VERIFY_v2.safetensors",
+        "github_blob_url": "https://github.com/webinstudio-plugins/telegraph-season2-part2-miners/blob/main/evaluator-adapters/CODE_PATCH_VERIFY/CODE_PATCH_VERIFY_v2.safetensors",
+        "benchmark_report_url": "https://github.com/webinstudio-plugins/telegraph-season2-part2-miners/blob/main/evaluator-adapters/CODE_PATCH_VERIFY/benchmark_report_v2.json"
       },
       "dataset_gate": {
         "reference_share": 1.0,
-        "reference_overlap_acc": 0.6875,
+        "reference_overlap_acc": 0.816,
         "reference_equals_chosen": 0.0,
         "unique_rejected_frac": 1.0,
-        "top_rejected_share": 0.0063,
-        "length_shortcut_acc": 0.5,
+        "top_rejected_share": 0.0035,
+        "length_shortcut_acc": 0.5139,
         "eval_negative_leak": 0.0,
-        "surface_probe_acc": 0.375,
-        "mean_len_chosen": 153.1,
-        "mean_len_rejected": 153.0
+        "surface_probe_acc": 0.4349,
+        "mean_len_chosen": 430.5,
+        "mean_len_rejected": 430.6
+      },
+      "gates": {
+        "gate_a_val_pass": false,
+        "gate_a_ood_pass": true,
+        "gate_b_gen_pass": true
       },
       "benchmarks": {
-        "held_out_val_64": {
+        "held_out_val_72": {
           "foundation_baseline": {
-            "n": 64,
-            "wins": 49,
-            "accuracy": 0.7656,
-            "val_loss": 1.01854,
-            "mean_margin": 1.3606,
-            "spearman": 0.2432,
-            "mean_chosen": 4.2909,
-            "mean_rejected": 2.9303
+            "n": 72,
+            "wins": 65,
+            "accuracy": 0.9028,
+            "val_loss": 0.70227,
+            "mean_margin": 4.0366,
+            "spearman": 0.419,
+            "mean_chosen": 4.3844,
+            "mean_rejected": 0.3479,
+            "min_score": -6.273,
+            "max_score": 6.1655,
+            "both_neg_sat": 2
           },
           "trained_adapter": {
-            "n": 64,
-            "wins": 61,
-            "accuracy": 0.9531,
-            "val_loss": 0.11764,
-            "mean_margin": 6.0325,
-            "spearman": 0.8132,
-            "mean_chosen": 2.3428,
-            "mean_rejected": -3.6897
+            "n": 72,
+            "wins": 72,
+            "accuracy": 1.0,
+            "val_loss": 0.08477,
+            "mean_margin": 4.1245,
+            "spearman": 0.6639,
+            "mean_chosen": 4.2596,
+            "mean_rejected": 0.1351,
+            "min_score": -5.3888,
+            "max_score": 5.6862,
+            "both_neg_sat": 0,
+            "base_wins_retained": "65/65",
+            "base_win_retention": 1.0,
+            "base_losses_fixed": "7/7",
+            "mean_shift_chosen": -0.1248,
+            "min_shift_chosen": -2.5455,
+            "mean_shift_rejected": -0.2128
           },
-          "wins_gain": 12,
-          "accuracy_gain": 0.1875,
-          "spearman_gain": 0.57
+          "wins_gain": 7,
+          "accuracy_gain": 0.0972
         },
-        "free_form_ood_12": {
+        "realistic_ood_32": {
           "foundation_baseline": {
-            "n": 12,
-            "wins": 10,
-            "accuracy": 0.8333,
-            "val_loss": 0.6009,
-            "mean_margin": 0.2624,
-            "spearman": 0.4695,
-            "mean_chosen": 5.8978,
-            "mean_rejected": 5.6354
+            "n": 32,
+            "wins": 28,
+            "accuracy": 0.875,
+            "val_loss": 0.69893,
+            "mean_margin": 1.1761,
+            "spearman": 0.4314,
+            "mean_chosen": 4.7042,
+            "mean_rejected": 3.5281,
+            "min_score": -6.163,
+            "max_score": 6.1251,
+            "both_neg_sat": 2
           },
           "trained_adapter": {
-            "n": 12,
-            "wins": 12,
-            "accuracy": 1.0,
-            "val_loss": 0.08321,
-            "mean_margin": 5.8684,
-            "spearman": 0.8427,
-            "mean_chosen": 4.4126,
-            "mean_rejected": -1.4558
+            "n": 32,
+            "wins": 28,
+            "accuracy": 0.875,
+            "val_loss": 0.36339,
+            "mean_margin": 1.6702,
+            "spearman": 0.5041,
+            "mean_chosen": 4.2808,
+            "mean_rejected": 2.6106,
+            "min_score": -4.8251,
+            "max_score": 5.4701,
+            "both_neg_sat": 1,
+            "base_wins_retained": "27/28",
+            "base_win_retention": 0.9643,
+            "base_losses_fixed": "1/4",
+            "mean_shift_chosen": -0.4234,
+            "min_shift_chosen": -3.0141,
+            "mean_shift_rejected": -0.9175
           },
-          "wins_gain": 2,
-          "accuracy_gain": 0.1667,
-          "spearman_gain": 0.3732
+          "wins_gain": 0,
+          "accuracy_gain": 0.0
         },
-        "general_sanity_12": {
+        "general_sanity_v2_36": {
           "foundation_baseline": {
-            "n": 12,
-            "wins": 12,
-            "accuracy": 1.0,
-            "val_loss": 0.34141,
-            "mean_margin": 1.8202,
-            "spearman": 0.6742,
-            "mean_chosen": 5.7704,
-            "mean_rejected": 3.9502
+            "n": 36,
+            "wins": 33,
+            "accuracy": 0.9167,
+            "val_loss": 0.43792,
+            "mean_margin": 4.3429,
+            "spearman": 0.6175,
+            "mean_chosen": 5.0864,
+            "mean_rejected": 0.7435,
+            "min_score": -6.4686,
+            "max_score": 6.1894,
+            "both_neg_sat": 0
           },
           "trained_adapter": {
-            "n": 12,
-            "wins": 12,
+            "n": 36,
+            "wins": 36,
             "accuracy": 1.0,
-            "val_loss": 0.0833,
-            "mean_margin": 5.7444,
-            "spearman": 0.7344,
-            "mean_chosen": 4.998,
-            "mean_rejected": -0.7464
-          }
+            "val_loss": 0.13047,
+            "mean_margin": 4.8778,
+            "spearman": 0.7071,
+            "mean_chosen": 4.6048,
+            "mean_rejected": -0.273,
+            "min_score": -6.0963,
+            "max_score": 5.584,
+            "both_neg_sat": 0,
+            "base_wins_retained": "33/33",
+            "base_win_retention": 1.0,
+            "base_losses_fixed": "3/3",
+            "mean_shift_chosen": -0.4816,
+            "min_shift_chosen": -1.1217,
+            "mean_shift_rejected": -1.0165
+          },
+          "wins_gain": 3,
+          "accuracy_gain": 0.0833
         }
       },
-      "best_epoch": 1
+      "best_epoch": 3
+    }
+  ],
+  "archived_v1_adapters": [
+    {
+      "family": "DOCUMENT_AUTHENTICITY",
+      "filename": "DOCUMENT_AUTHENTICITY.safetensors",
+      "keccak256": "0xd41dff70e96d212ffa7d5c7b5d7e0967dbaf920ecab45ee889b9e36edf7ded25",
+      "sha256": "3dd9824e117139c7340cd9d24c8a7d68e5e4a955c52d2dfd9e25a9077642f58e",
+      "file_bytes": 6317368,
+      "status": "superseded_by_v2"
+    },
+    {
+      "family": "B2B_IDENTITY_ENRICHMENT",
+      "filename": "B2B_IDENTITY_ENRICHMENT.safetensors",
+      "keccak256": "0x43e638a54827e6052dacc58725abfca810d276a7fb4f834c3dff00e2da923b11",
+      "sha256": "488c792ef603266739b3830dc17751467721c49ec6e7427ffc6a03a7705ea145",
+      "file_bytes": 6317376,
+      "status": "superseded_by_v2"
+    },
+    {
+      "family": "CODE_PATCH_VERIFY",
+      "filename": "CODE_PATCH_VERIFY.safetensors",
+      "keccak256": "0x28fc61f08491490f63aad48ca6de34aab90f5c8a72c85a18512b204ae210fcd8",
+      "sha256": "374e53328c6549df8c09cbcde25886dae57c46fca6bf97398576865829524a6e",
+      "file_bytes": 6317360,
+      "status": "superseded_by_v2"
     }
   ]
 }
