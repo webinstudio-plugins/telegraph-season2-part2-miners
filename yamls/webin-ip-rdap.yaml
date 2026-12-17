@@ -2,9 +2,9 @@ version: "1"
 kind: miner
 slug: webin-ip-rdap
 protocol: generic
-name: "Webin Multi-Source IP Geolocation & RIPEstat BGP Oracle"
+name: "Webin Consensus IP Geolocation, RIPEstat BGP/RIR & Anycast Oracle"
 description: >
-  Geolocates IPv4 and IPv6 addresses live across multiple keyless geolocation providers (ip-api, ipwho.is, GeoJS, ip.sb, ipinfo) plus RIPEstat BGP/ASN provenance, returning city, region, full country name, coordinates, timezone, ISP/organization, ASN, and BGP prefix.
+  Weighted multi-source IPv4/IPv6 geolocation and routing oracle (ipinfo.io, ipwho.is, ipapi.is, ip.sb, GeoJS, ip-api.com + RIPEstat network-info, as-overview, and rir-stats-country). Returns consensus city, region, country, coordinates, timezone, ISP/org, ASN, registered AS holder, announced BGP prefix, RIR country, provider-disagreement disclosure, dynamic anycast caveats, and RFC bogon/private refusals.
 base_url: https://webin-ip-rdap.thenthenthen.workers.dev
 
 docs:
@@ -14,15 +14,15 @@ auth:
   type: none
 
 rate_limit_per_sec: 15
-cache_ttl_sec: 10
-circuit_threshold: 5
+cache_ttl_sec: 30
+circuit_threshold: 6
 circuit_cooldown_seconds: 20
 
 endpoints:
   - path: /ip
     external_path: /ip
     method: GET
-    description: "Geolocates any IPv4 or IPv6 address (city, region, country, latitude, longitude, timezone, ISP/organization, ASN, BGP prefix). Accepts the full natural-language question in query or the bare address in ip."
+    description: "Geolocates any IPv4 or IPv6 address (or resolvable hostname) using weighted multi-provider consensus plus RIPEstat BGP prefix, origin ASN, registered AS holder, and RIR country registration, with honest city-database variance and anycast caveats. Refuses private/bogon ranges and missing/invalid IPs."
     intents: [IP_GEOLOCATION_GENERAL]
     params:
       query:
@@ -35,7 +35,7 @@ endpoints:
           - name: ip
             type: string
             intents: ["*"]
-            description: "IPv4 or IPv6 address (e.g. 8.8.8.8, 1.1.1.1, 2001:4860:4860::8888)."
+            description: "IPv4 or IPv6 address to locate (e.g. 8.8.8.8, 1.1.1.1, 151.101.1.69, 2001:4860:4860::8888)."
           - name: question
             type: string
             intents: ["*"]
@@ -44,6 +44,7 @@ endpoints:
 semantics:
   signal_mapping:
     label_field: answer
+    reason_field: reason
     confidence_field: confidence
   supported_intents:
     - IP_GEOLOCATION_GENERAL

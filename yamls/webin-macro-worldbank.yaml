@@ -2,9 +2,9 @@ version: "1"
 kind: miner
 slug: webin-macro-worldbank
 protocol: generic
-name: "Webin Official Macroeconomic Indicator Oracle (FRED + NY Fed + ECB + World Bank)"
+name: "Webin Multi-Agency Macroeconomic Indicator Oracle (World Bank WDI + BLS + NY Fed + US Treasury + ECB + Eurostat + BoE + BIS + IMF)"
 description: >
-  Live official macroeconomic indicators across 200+ countries: US CPI/Core CPI/PCE, BLS unemployment, BEA GDP, Treasury yields, and NY Fed EFFR/target range; Euro Area HICP, Eurostat unemployment, and ECB deposit rate; UK/Germany/Japan/Korea/China/Canada OECD/FRED series; plus full World Bank Open Data WDI annual and historical series. Supports multi-indicator queries.
+  Official macroeconomic statistics across 200+ countries and exact historical years (1960–present) with zero forecasts or year substitution: World Bank Open Data WDI (via Data360 + WDI v2 + DBnomics + IMF WEO) supporting exact WDI codes (FP.CPI.TOTL.ZG, SL.UEM.TOTL.ZS, NY.GDP.MKTP.KD.ZG, NE.EXP.GNFS.ZS, etc.); live US CPI/Core CPI, unemployment, and labor-force participation (BLS/BIS), Federal Funds target range & EFFR (NY Fed), and daily US Treasury yields (2Y/5Y/10Y/30Y); Euro Area & EU HICP, harmonized unemployment, and ECB rates; Bank of England Bank Rate; and live daily BIS policy rates for 38+ central banks.
 base_url: https://webin-macro-worldbank.thenthenthen.workers.dev
 
 docs:
@@ -22,31 +22,37 @@ endpoints:
   - path: /macro
     external_path: /macro
     method: GET
-    description: "Retrieves the latest official macroeconomic print(s) or historical annual value(s) for any country or region (US, Euro Area, UK, Germany, Japan, China, South Korea, India, etc.) from FRED/BLS/BEA, NY Fed, ECB, and World Bank Open Data."
+    description: "Retrieves exact official macroeconomic indicator print(s) for any country/region and optional observation year from World Bank Open Data WDI (Data360 + v2 + DBnomics + IMF), US BLS, NY Fed, US Treasury, ECB, Eurostat, Bank of England, and BIS. Returns rate_pct, value, year, period, prior-period comparison, and natural-language answer; declines future or unpublished years without substitution."
     intents: [MACRO_ECONOMIC_INDICATOR_GENERAL]
     params:
       query:
-        optional:
+        required:
           - name: query
             type: string
             intents: ["*"]
-            description: "The full natural-language macroeconomic question verbatim (e.g. 'What was the latest US CPI year-over-year print, and what is the current federal funds target range?')."
+            description: "The full natural-language macroeconomic question kept verbatim (e.g. 'What was the unemployment rate in Germany in 2023?' or 'What was the latest US CPI year-over-year print, and what is the current federal funds target range?')."
+        optional:
+          - name: country
+            type: string
+            intents: ["*"]
+            description: "Country or region name or ISO2/ISO3 code (e.g. US, DEU, Germany, Euro Area, UK, Japan, Canada, South Korea, China, India)."
+          - name: indicator
+            type: string
+            intents: ["*"]
+            description: "Macroeconomic indicator name or World Bank WDI code (e.g. unemployment, inflation, CPI, FP.CPI.TOTL.ZG, SL.UEM.TOTL.ZS, NY.GDP.MKTP.KD.ZG, federal funds rate, ECB deposit rate, Bank of England rate, Bank of Japan rate, GDP growth, 10-year Treasury yield, debt to GDP)."
+          - name: year
+            type: integer
+            intents: ["*"]
+            description: "Exact annual observation year (1960–present), e.g. 2022, 2023, 2024, 2025. Omit for the latest released print."
           - name: question
             type: string
             intents: ["*"]
             description: "Alias of query: full natural-language question verbatim."
-          - name: country
-            type: string
-            intents: ["*"]
-            description: "Country or region name or ISO code (e.g. US, Euro Area, Germany, UK, Japan, China, South Korea)."
-          - name: indicator
-            type: string
-            intents: ["*"]
-            description: "Indicator name or code (e.g. inflation, CPI, federal funds rate, ECB deposit rate, unemployment, GDP, GDP growth, 10-year Treasury yield, debt to GDP)."
 
 semantics:
   signal_mapping:
     label_field: answer
+    reason_field: reason
     confidence_field: confidence
   supported_intents:
     - MACRO_ECONOMIC_INDICATOR_GENERAL

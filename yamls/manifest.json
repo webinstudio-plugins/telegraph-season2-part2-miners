@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-17T06:43:50.000Z",
+  "generated_at_utc": "2026-12-17T23:12:56.785Z",
   "count": 14,
   "miners": [
     {
@@ -92,7 +92,7 @@
       "slug": "webin-ip-rdap",
       "worker_url": "https://webin-ip-rdap.thenthenthen.workers.dev",
       "raw_yaml_url": "https://raw.githubusercontent.com/webinstudio-plugins/telegraph-season2-part2-miners/main/yamls/webin-ip-rdap.yaml",
-      "yaml_sha256": "0x5baf1e10f6f034b28adfbad6c6abb8fe689a955b9da50b7013c52f2087ddcc9c",
+      "yaml_sha256": "0x4db1a47db5467373d78bfbb5945166cb941421190851e5c035a4d624c41f60dd",
       "intents": [
         "IP_GEOLOCATION_GENERAL"
       ]
@@ -119,7 +119,7 @@
       "slug": "webin-macro-worldbank",
       "worker_url": "https://webin-macro-worldbank.thenthenthen.workers.dev",
       "raw_yaml_url": "https://raw.githubusercontent.com/webinstudio-plugins/telegraph-season2-part2-miners/main/yamls/webin-macro-worldbank.yaml",
-      "yaml_sha256": "0x9b0733542fea47d3163ed12d58fdf0841fca3af93c8f323f74e5fc9364125211",
+      "yaml_sha256": "0xc91152c3ddef1e23f6c4827ed398b31664a327b41bc9e8a23a21e8cf1d587c15",
       "intents": [
         "MACRO_ECONOMIC_INDICATOR_GENERAL"
       ]
