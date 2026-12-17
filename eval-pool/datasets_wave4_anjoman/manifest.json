@@ -1,0 +1,159 @@
+{
+  "generated_at_utc": "2026-12-17T01:14:15Z",
+  "total_intents": 18,
+  "total_rows": 190,
+  "entries": [
+    {
+      "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+      "file": "c:\\Users\\user\\Desktop\\work\\수익실행_202612\\telegraph-season2-part2\\eval-pool\\datasets_wave4_anjoman\\CORPORATE_REGISTRY_LOOKUP_GENERAL.jsonl",
+      "filename": "CORPORATE_REGISTRY_LOOKUP_GENERAL.jsonl",
+      "row_count": 12,
+      "sha256": "854f446c0492fa12a672e8da7fb19eae540beb3fc86764cba0b5917d82891c0e",
+      "bytes": 12973
+    },
+    {
+      "intent": "REGULATORY_FILING_MONITOR_GENERAL",
+      "file": "c:\\Users\\user\\Desktop\\work\\수익실행_202612\\telegraph-season2-part2\\eval-pool\\datasets_wave4_anjoman\\REGULATORY_FILING_MONITOR_GENERAL.jsonl",
+      "filename": "REGULATORY_FILING_MONITOR_GENERAL.jsonl",
+      "row_count": 10,
+      "sha256": "1824a0446cac98bef0bf1dd87586259040e735f7e877275d0bf59a92af47fb5d",
+      "bytes": 10072
+    },
+    {
+      "intent": "MACRO_ECONOMIC_INDICATOR_GENERAL",
+      "file": "c:\\Users\\user\\Desktop\\work\\수익실행_202612\\telegraph-season2-part2\\eval-pool\\datasets_wave4_anjoman\\MACRO_ECONOMIC_INDICATOR_GENERAL.jsonl",
+      "filename": "MACRO_ECONOMIC_INDICATOR_GENERAL.jsonl",
+      "row_count": 12,
+      "sha256": "7fa13568042ad6b253bb40b49ab8da5fa9f48ff8164a60422606295dc982c5d1",
+      "bytes": 13233
+    },
+    {
+      "intent": "RESEARCH_QUERY_GENERAL",
+      "file": "c:\\Users\\user\\Desktop\\work\\수익실행_202612\\telegraph-season2-part2\\eval-pool\\datasets_wave4_anjoman\\RESEARCH_QUERY_GENERAL.jsonl",
+      "filename": "RESEARCH_QUERY_GENERAL.jsonl",
+      "row_count": 12,
+      "sha256": "c9da09622b2fdd979048b0fe0463117ec2ad7617956216c3fe488ae33ce6a94d",
+      "bytes": 17550
+    },
+    {
+      "intent": "ACADEMIC_SEARCH_GENERAL",
+      "file": "c:\\Users\\user\\Desktop\\work\\수익실행_202612\\telegraph-season2-part2\\eval-pool\\datasets_wave4_anjoman\\ACADEMIC_SEARCH_GENERAL.jsonl",
+      "filename": "ACADEMIC_SEARCH_GENERAL.jsonl",
+      "row_count": 12,
+      "sha256": "4c2b79be3924384307d0777aff021daff41f83f9f9b774563c8c85ea3089cb90",
+      "bytes": 16066
+    },
+    {
+      "intent": "FACT_CHECK_GENERAL",
+      "file": "c:\\Users\\user\\Desktop\\work\\수익실행_202612\\telegraph-season2-part2\\eval-pool\\datasets_wave4_anjoman\\FACT_CHECK_GENERAL.jsonl",
+      "filename": "FACT_CHECK_GENERAL.jsonl",
+      "row_count": 10,
+      "sha256": "6bdf37e48455c0bbadd0576cb2845c9941ec68b2699d2546b5d91f9e177d158d",
+      "bytes": 14186
+    },
+    {
+      "intent": "ENTITY_EXTRACTION_GENERAL",
+      "file": "c:\\Users\\user\\Desktop\\work\\수익실행_202612\\telegraph-season2-part2\\eval-pool\\datasets_wave4_anjoman\\ENTITY_EXTRACTION_GENERAL.jsonl",
+      "filename": "ENTITY_EXTRACTION_GENERAL.jsonl",
+      "row_count": 10,
+      "sha256": "6292efcfb0202c847895c99e376c79c897aabb877d4df0234d987370c7b705c1",
+      "bytes": 10620
+    },
+    {
+      "intent": "CVE_LOOKUP_CVSS",
+      "file": "c:\\Users\\user\\Desktop\\work\\수익실행_202612\\telegraph-season2-part2\\eval-pool\\datasets_wave4_anjoman\\CVE_LOOKUP_CVSS.jsonl",
+      "filename": "CVE_LOOKUP_CVSS.jsonl",
+      "row_count": 12,
+      "sha256": "3f209a4e2697112fb2363e4807f603fe4b4ef7a40cbbbb447e1a2bedcedb0133",
+      "bytes": 16770
+    },
+    {
+      "intent": "VULNERABILITY_TRIAGE_GENERAL",
+      "file": "c:\\Users\\user\\Desktop\\work\\수익실행_202612\\telegraph-season2-part2\\eval-pool\\datasets_wave4_anjoman\\VULNERABILITY_TRIAGE_GENERAL.jsonl",
+      "filename": "VULNERABILITY_TRIAGE_GENERAL.jsonl",
+      "row_count": 10,
+      "sha256": "79aff2482ed52708d479d1758769da5fd81fa49b3c3ff4823c2fbe67894bbb5d",
+      "bytes": 14989
+    },
+    {
+      "intent": "CODE_REVIEW_GENERAL",
+      "file": "c:\\Users\\user\\Desktop\\work\\수익실행_202612\\telegraph-season2-part2\\eval-pool\\datasets_wave4_anjoman\\CODE_REVIEW_GENERAL.jsonl",
+      "filename": "CODE_REVIEW_GENERAL.jsonl",
+      "row_count": 10,
+      "sha256": "814ac5d011275a912ecd90697d52eb8bcf739a94258bc4481daa820b6e0395d5",
+      "bytes": 13894
+    },
+    {
+      "intent": "SECURITY_REVIEW_GENERAL",
+      "file": "c:\\Users\\user\\Desktop\\work\\수익실행_202612\\telegraph-season2-part2\\eval-pool\\datasets_wave4_anjoman\\SECURITY_REVIEW_GENERAL.jsonl",
+      "filename": "SECURITY_REVIEW_GENERAL.jsonl",
+      "row_count": 10,
+      "sha256": "73ca8767904236c73d5195cb196c8c8485c624ddf8a403e953d7d718869384e4",
+      "bytes": 14130
+    },
+    {
+      "intent": "CONTRACT_OBLIGATION_AUDIT_GENERAL",
+      "file": "c:\\Users\\user\\Desktop\\work\\수익실행_202612\\telegraph-season2-part2\\eval-pool\\datasets_wave4_anjoman\\CONTRACT_OBLIGATION_AUDIT_GENERAL.jsonl",
+      "filename": "CONTRACT_OBLIGATION_AUDIT_GENERAL.jsonl",
+      "row_count": 10,
+      "sha256": "b22ca840f7e34ba5aedcf8ee3ee9ed8401ad3f7f7b75a653bb4a3146bc5159b3",
+      "bytes": 14020
+    },
+    {
+      "intent": "SLA_COMPLIANCE_GENERAL",
+      "file": "c:\\Users\\user\\Desktop\\work\\수익실행_202612\\telegraph-season2-part2\\eval-pool\\datasets_wave4_anjoman\\SLA_COMPLIANCE_GENERAL.jsonl",
+      "filename": "SLA_COMPLIANCE_GENERAL.jsonl",
+      "row_count": 10,
+      "sha256": "7109d8e8cfb3622d6ab86af49e5605621e210ddda4af5115495ff188f4b1b911",
+      "bytes": 11907
+    },
+    {
+      "intent": "PACKAGE_STATUS_GENERAL",
+      "file": "c:\\Users\\user\\Desktop\\work\\수익실행_202612\\telegraph-season2-part2\\eval-pool\\datasets_wave4_anjoman\\PACKAGE_STATUS_GENERAL.jsonl",
+      "filename": "PACKAGE_STATUS_GENERAL.jsonl",
+      "row_count": 10,
+      "sha256": "9643a849b1f4ff7dca2b875b8466b7dfdd1dce9da82498852f59b0495bd2b108",
+      "bytes": 14190
+    },
+    {
+      "intent": "TRAVEL_TRANSIT_LOCK_GENERAL",
+      "file": "c:\\Users\\user\\Desktop\\work\\수익실행_202612\\telegraph-season2-part2\\eval-pool\\datasets_wave4_anjoman\\TRAVEL_TRANSIT_LOCK_GENERAL.jsonl",
+      "filename": "TRAVEL_TRANSIT_LOCK_GENERAL.jsonl",
+      "row_count": 10,
+      "sha256": "667f70840d8d2ac1d362f9339bf4c2b09a9040ceb06445359dc5f30ece08fa49",
+      "bytes": 13906
+    },
+    {
+      "intent": "WEATHER_FORECAST_GENERAL",
+      "file": "c:\\Users\\user\\Desktop\\work\\수익실행_202612\\telegraph-season2-part2\\eval-pool\\datasets_wave4_anjoman\\WEATHER_FORECAST_GENERAL.jsonl",
+      "filename": "WEATHER_FORECAST_GENERAL.jsonl",
+      "row_count": 10,
+      "sha256": "d2d2ba52866a49179d7f6278cd48086d1e12bae4c3299783ddc68b79ccf419aa",
+      "bytes": 10730
+    },
+    {
+      "intent": "IP_GEOLOCATION_GENERAL",
+      "file": "c:\\Users\\user\\Desktop\\work\\수익실행_202612\\telegraph-season2-part2\\eval-pool\\datasets_wave4_anjoman\\IP_GEOLOCATION_GENERAL.jsonl",
+      "filename": "IP_GEOLOCATION_GENERAL.jsonl",
+      "row_count": 10,
+      "sha256": "c3e02fc786e5f0566e0b832ebf132303cfc215a81d20201d4cd1da597e0fac9d",
+      "bytes": 12738
+    },
+    {
+      "intent": "TELEGRAPH_KNOWLEDGE_GENERAL",
+      "file": "c:\\Users\\user\\Desktop\\work\\수익실행_202612\\telegraph-season2-part2\\eval-pool\\datasets_wave4_anjoman\\TELEGRAPH_KNOWLEDGE_GENERAL.jsonl",
+      "filename": "TELEGRAPH_KNOWLEDGE_GENERAL.jsonl",
+      "row_count": 10,
+      "sha256": "c521bd7c540e403bb3149dcd2a3d872b8d98d5300380be654c6cb640908667bb",
+      "bytes": 12160
+    }
+  ],
+  "audit": {
+    "verified": true,
+    "schema_and_dup_errors": 0,
+    "entity_overlaps_vs_waves_1_3": 0,
+    "min_truth_chars": 180,
+    "max_truth_chars": 523,
+    "compared_against_existing_prompts": 435
+  }
+}
