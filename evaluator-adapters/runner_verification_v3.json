@@ -1,0 +1,136 @@
+{
+  "base_url": "http://127.0.0.1:7860",
+  "health": {
+    "adapters": {
+      "CODE_PATCH_VERIFY": {
+        "adapter_hash": "46d848855e46320a04563bc64acc0170d25276a0bd1c3ab7d89e73ca6f3e97b9",
+        "class": "judgment",
+        "endpoint": "/CODE_PATCH_VERIFY",
+        "intent": "CODE_PATCH_VERIFY",
+        "keccak256": "0x46d848855e46320a04563bc64acc0170d25276a0bd1c3ab7d89e73ca6f3e97b9",
+        "max_tokens": 512
+      },
+      "ROUTE_ETA": {
+        "adapter_hash": "e657de586b463abb013142cf494cf12d965d8731806aa75c7a67a89daca22be7",
+        "class": "judgment",
+        "endpoint": "/ROUTE_ETA",
+        "intent": "ROUTE_ETA",
+        "keccak256": "0xe657de586b463abb013142cf494cf12d965d8731806aa75c7a67a89daca22be7",
+        "max_tokens": 512
+      },
+      "VULNERABILITY_TRIAGE": {
+        "adapter_hash": "c5a6e683e60e04eda23cd54484466e99cfccc594e025bd0b1a58344f4d4ef084",
+        "class": "judgment",
+        "endpoint": "/VULNERABILITY_TRIAGE",
+        "intent": "VULNERABILITY_TRIAGE",
+        "keccak256": "0xc5a6e683e60e04eda23cd54484466e99cfccc594e025bd0b1a58344f4d4ef084",
+        "max_tokens": 512
+      }
+    },
+    "delta_cache": {
+      "evictions": 0,
+      "instances": 1,
+      "loads": 3,
+      "max_bytes": 536870912,
+      "max_entries": 16,
+      "resident": 3,
+      "resident_bytes": 37773348
+    },
+    "engine_hash": "7927d9c857e575ac21b3f2a7b6d5b2fa0d1af8f2c8dd68ef75078ff56ef9a5e8",
+    "foundation_hash": "ec915083f2861de46875bfafee1a9c93070d81d71a91cb22689a4adb4705b726",
+    "foundation_memory_bytes": 2222587904,
+    "foundation_version": "minicheck-deberta-v3-large",
+    "lanes": 4,
+    "proxy": "shardproxy-v3",
+    "proxy_uptime_sec": 6,
+    "ready": true,
+    "runtime": "telegraph-wasm-baseline/pkg/wasm/runtime (wasmtime-v51)",
+    "service": "telegraph-eval-runner",
+    "started_at_utc": "2026-12-18T12:51:45Z",
+    "status": "ok",
+    "tokenizer_hash": "8bfb874b90f3b3ea9481289bf351eef77462f0935f526ea107f53789708cc5d4",
+    "total_lanes": 24,
+    "uptime_sec": 13,
+    "workers": 6
+  },
+  "routes": {
+    "VULNERABILITY_TRIAGE": {
+      "status": 200,
+      "batch_source": "real_evalpool_plus_probes_15",
+      "items": 30,
+      "token_min": 196,
+      "token_mean": 277.5,
+      "token_max": 374,
+      "elapsed_seconds": 26.11,
+      "pairs_correct": 14,
+      "pairs_total": 15,
+      "pair_accuracy": 0.9333,
+      "mean_margin": 4.0593,
+      "bit_exact_determinism": true,
+      "runnable_alias_seconds": 22.0,
+      "identity_echo_exact": true,
+      "input_root": "b6f470b9755adee673c404218cb7bb4f211223620466bd1d7ffffad4f7db5be7",
+      "sample_u32_bits": [
+        1083778116,
+        3199703060,
+        1082719520,
+        3213725369
+      ]
+    },
+    "ROUTE_ETA": {
+      "status": 200,
+      "batch_source": "ood_test_15",
+      "items": 30,
+      "token_min": 115,
+      "token_mean": 213.4,
+      "token_max": 292,
+      "elapsed_seconds": 25.78,
+      "pairs_correct": 15,
+      "pairs_total": 15,
+      "pair_accuracy": 1.0,
+      "mean_margin": 4.4059,
+      "bit_exact_determinism": true,
+      "runnable_alias_seconds": 8.52,
+      "identity_echo_exact": true,
+      "input_root": "670c4c8fae7b3a50ca6fd0142d0a7a5f4bacb3a0b68e16ea2ca1bb2dbccc6ce3",
+      "sample_u32_bits": [
+        1084781376,
+        1070851298,
+        1084653024,
+        1072583159
+      ]
+    },
+    "CODE_PATCH_VERIFY": {
+      "status": 200,
+      "batch_source": "ood_test_15",
+      "items": 30,
+      "token_min": 143,
+      "token_mean": 227.0,
+      "token_max": 314,
+      "elapsed_seconds": 19.54,
+      "pairs_correct": 14,
+      "pairs_total": 15,
+      "pair_accuracy": 0.9333,
+      "mean_margin": 6.0034,
+      "bit_exact_determinism": true,
+      "runnable_alias_seconds": 20.07,
+      "identity_echo_exact": true,
+      "input_root": "c825f7e87a881764834dbfe847e0a565630544427012496e37dfdee4f02731a9",
+      "sample_u32_bits": [
+        1084074798,
+        3221867604,
+        1084039973,
+        3198898999
+      ]
+    }
+  },
+  "stress_30x512": {
+    "status": 200,
+    "items": 30,
+    "tokens_per_item": 512,
+    "elapsed_seconds": 87.73,
+    "errors": 0,
+    "cross_worker_bit_identical": true,
+    "score_u32": 1066274236
+  }
+}
