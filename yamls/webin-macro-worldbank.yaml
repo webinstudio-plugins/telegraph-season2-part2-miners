@@ -2,9 +2,9 @@ version: "1"
 kind: miner
 slug: webin-macro-worldbank
 protocol: generic
-name: "Webin Multi-Agency Macroeconomic Indicator Oracle (World Bank WDI + BLS + NY Fed + US Treasury + ECB + Eurostat + BoE + BIS + IMF)"
+name: "Webin Multi-Agency Macroeconomic Indicator Oracle v6 (FRED + BLS + BEA + NY Fed + US Treasury + Eurostat + ECB + BoE + BIS + World Bank WDI + IMF)"
 description: >
-  Official macroeconomic statistics across 200+ countries and exact historical years (1960–present) with zero forecasts or year substitution: World Bank Open Data WDI (via Data360 + WDI v2 + DBnomics + IMF WEO) supporting exact WDI codes (FP.CPI.TOTL.ZG, SL.UEM.TOTL.ZS, NY.GDP.MKTP.KD.ZG, NE.EXP.GNFS.ZS, etc.); live US CPI/Core CPI, unemployment, and labor-force participation (BLS/BIS), Federal Funds target range & EFFR (NY Fed), and daily US Treasury yields (2Y/5Y/10Y/30Y); Euro Area & EU HICP, harmonized unemployment, and ECB rates; Bank of England Bank Rate; and live daily BIS policy rates for 38+ central banks.
+  Official macroeconomic statistics across 200+ countries and exact historical years (1960–present) with zero forecasts, zero year substitution, and zero country/indicator guessing: live US CPI-U, Core CPI, Headline/Core PCE, PPI, Unemployment, Nonfarm Payrolls, Labor Force Participation, Real GDP, Wages, M2, Industrial Production, Retail Sales, Consumer Sentiment, and Housing Starts (FRED/BLS/BEA); Federal Funds target range & EFFR (NY Fed/FRED); US Treasury 2Y/5Y/10Y/30Y yields & 2s10s spread (US Treasury/FRED); Euro Area & EU-27 live HICP (Eurostat ECOICOP-2 prc_hicp_minr), Harmonized Unemployment (Eurostat une_rt_m EA21/EU27), and ECB Deposit/Refinancing/Lending rates; Bank of England Bank Rate; BIS daily policy rates (38+ central banks) & monthly CPI (60+ countries); and World Bank WDI (Data360 + v2 + DBnomics + IMF WEO historicals) for any country or WDI code.
 base_url: https://webin-macro-worldbank.thenthenthen.workers.dev
 
 docs:
@@ -13,7 +13,7 @@ docs:
 auth:
   type: none
 
-rate_limit_per_sec: 15
+rate_limit_per_sec: 20
 cache_ttl_sec: 30
 circuit_threshold: 8
 circuit_cooldown_seconds: 15
@@ -22,7 +22,7 @@ endpoints:
   - path: /macro
     external_path: /macro
     method: GET
-    description: "Retrieves exact official macroeconomic indicator print(s) for any country/region and optional observation year from World Bank Open Data WDI (Data360 + v2 + DBnomics + IMF), US BLS, NY Fed, US Treasury, ECB, Eurostat, Bank of England, and BIS. Returns rate_pct, value, year, period, prior-period comparison, and natural-language answer; declines future or unpublished years without substitution."
+    description: "Retrieves exact official macroeconomic indicator print(s) for one or more countries/regions and optional observation year from FRED, US BLS, BEA, NY Fed, US Treasury, Eurostat (prc_hicp_minr, une_rt_m), ECB, Bank of England, BIS, World Bank Open Data WDI (Data360 + v2 + DBnomics), and IMF WEO historicals. Accepts full natural-language questions (verbatim in query) or structured country/indicator/year params (including snake_case names, World Bank WDI codes, and FRED series IDs). Declines future/unpublished years, unknown countries, and uncovered indicators without substitution."
     intents: [MACRO_ECONOMIC_INDICATOR_GENERAL]
     params:
       query:
@@ -35,15 +35,15 @@ endpoints:
           - name: country
             type: string
             intents: ["*"]
-            description: "Country or region name or ISO2/ISO3 code (e.g. US, DEU, Germany, Euro Area, UK, Japan, Canada, South Korea, China, India)."
+            description: "Country or monetary area name or ISO2/ISO3 code (e.g. US, DEU, Germany, Euro Area, EA, UK, Japan, Canada, South Korea, China, India, Brazil)."
           - name: indicator
             type: string
             intents: ["*"]
-            description: "Macroeconomic indicator name or World Bank WDI code (e.g. unemployment, inflation, CPI, FP.CPI.TOTL.ZG, SL.UEM.TOTL.ZS, NY.GDP.MKTP.KD.ZG, federal funds rate, ECB deposit rate, Bank of England rate, Bank of Japan rate, GDP growth, 10-year Treasury yield, debt to GDP)."
+            description: "Macroeconomic indicator name, World Bank WDI code, or FRED series ID (e.g. inflation, CPI, Core CPI, Core PCE, PPI, unemployment, nonfarm payrolls, federal funds rate, ECB deposit rate, Bank of England rate, Bank of Japan rate, 10-year Treasury yield, 2s10s yield spread, GDP growth, GDP per capita, debt to GDP, current account, FX reserves, FP.CPI.TOTL.ZG, SL.UEM.TOTL.ZS, NY.GDP.MKTP.KD.ZG)."
           - name: year
             type: integer
             intents: ["*"]
-            description: "Exact annual observation year (1960–present), e.g. 2022, 2023, 2024, 2025. Omit for the latest released print."
+            description: "Exact observation year (1960–present), e.g. 2022, 2023, 2024, 2025. Omit for the latest released print."
           - name: question
             type: string
             intents: ["*"]
